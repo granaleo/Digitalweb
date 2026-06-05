@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de usuario — Sistema FADI (detallado)</title>
+    <style>
+        :root { --accent: #1e3a5f; --bg: #f4f6fb; --card: #fff; --muted: #5a6570; --ok: #0d6e3c; }
+        body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; background: var(--bg); color: #222; font-size: 1.02rem; }
+        h1 { font-family: system-ui, sans-serif; color: var(--accent); font-size: 1.65rem; border-bottom: 3px solid var(--accent); padding-bottom: 0.4rem; }
+        h2 { font-family: system-ui, sans-serif; color: var(--accent); font-size: 1.28rem; margin-top: 2.2rem; }
+        h3 { font-family: system-ui, sans-serif; font-size: 1.08rem; margin-top: 1.4rem; color: #333; }
+        .lead { font-size: 1.05rem; color: #333; }
+        .muted { color: var(--muted); font-size: 0.95rem; }
+        .acceso { display: inline-block; background: #e8f4ea; color: #14532d; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.88rem; font-family: system-ui, sans-serif; margin: 0.2rem 0; }
+        .acceso.admin { background: #e8eef8; color: var(--accent); }
+        .acceso.delegado { background: #fff8e6; color: #856404; }
+        .acceso.arbitro { background: #fce8e8; color: #842029; }
+        nav.toc { background: var(--card); padding: 1rem 1.25rem 1rem 1.5rem; border-radius: 10px; box-shadow: 0 1px 5px rgba(0,0,0,.07); margin: 1.25rem 0 2rem; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+        nav.toc ul { margin: 0.4rem 0 0 0; padding-left: 1.2rem; }
+        nav.toc li { margin: 0.25rem 0; }
+        section.modulo { background: var(--card); padding: 1.1rem 1.25rem; border-radius: 10px; margin-bottom: 1.1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+        section.modulo h2 { margin-top: 0; font-size: 1.15rem; }
+        .flujo { border-left: 4px solid var(--accent); padding: 0.75rem 1rem; margin: 1rem 0; background: #eef4fa; font-size: 0.98rem; }
+        .flujo ol { margin: 0.5rem 0 0 1rem; padding: 0; }
+        footer { margin-top: 2.5rem; font-size: 0.9rem; color: var(--muted); font-family: system-ui, sans-serif; }
+        a { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<h1>Manual de usuario del sistema FADI<br><span style="font-size:0.65em;font-weight:normal;color:var(--muted)">Versión detallada — sin aspectos técnicos de programación</span></h1>
+
+<p class="lead">Este documento explica <strong>para qué sirve cada área del panel de administración</strong>, <strong>qué tareas se hacen en cada una</strong>, <strong>quién puede entrar</strong> y <strong>cómo fluye la información</strong> entre torneos, clubes, partidos, fichajes y el sitio web público.</p>
+<p class="muted">Si buscás un índice corto con nombres de archivos, abrí <a href="MANUAL_SISTEMA_FADI.html">MANUAL_SISTEMA_FADI.html</a>.</p>
+
+<nav class="toc" aria-label="Índice">
+    <strong>Contenido</strong>
+    <ul>
+        <li><a href="#roles">Tipos de usuario y formas de ingreso</a></li>
+        <li><a href="#flujo">Flujo general de la información</a></li>
+        <li><a href="#modulos">Módulos del panel (qué hacés en cada uno)</a></li>
+        <li><a href="#delegados">Uso del panel si sos delegado o representante</a></li>
+        <li><a href="#arbitros">Uso si sos árbitro</a></li>
+    </ul>
+</nav>
+
+<section id="roles">
+    <h2>Tipos de usuario y formas de ingreso</h2>
+    <p>El sistema distingue varias “maneras” de entrar. Cada una abre <strong>distintas tarjetas</strong> en el panel.</p>
+    <ul>
+        <li><strong>Administrador</strong> — Usuario con nivel “admin”. Ve (casi) todo el panel. Es quien configura torneos, fixture, personas, usuarios, respaldos, etc.</li>
+        <li><strong>Usuario del sistema con permisos</strong> — Misma pantalla de ingreso que el administrador, pero el admin le asignó solo algunas funciones (por ejemplo solo “Cargar resultados” o solo “Clubes”). Solo ve las tarjetas que correspondan.</li>
+        <li><strong>Delegado o representante</strong> — Ingresa con <strong>DNI y PIN</strong> (flujo de acceso delegado). Ve un panel reducido: cargar resultados de su club, informes de jornada, listado de representantes, carnets, etc., según lo habilitado.</li>
+        <li><strong>Árbitro</strong> — También DNI y PIN, pero la sesión está pensada para abrir la <strong>planilla de juego</strong> de los partidos en los que fue designado.</li>
+    </ul>
+    <p class="muted">Si intentás abrir una sección sin permiso, el sistema te lleva al panel con un aviso de que no tenés acceso.</p>
+</section>
+
+<section id="flujo">
+    <h2>Flujo general de la información</h2>
+    <p>En términos simples, el torneo sigue esta cadena:</p>
+    <div class="flujo">
+        <ol>
+            <li><strong>Torneo y divisiones</strong> — Se crea o activa un torneo y sus divisiones (zonas).</li>
+            <li><strong>Clubes y equipos</strong> — Los clubes participan con equipos inscriptos en cada división y categoría.</li>
+            <li><strong>Fixture</strong> — Se definen las fechas de juego y los cruces (quién juega con quién y cuándo).</li>
+            <li><strong>Fichaje</strong> — Las personas (jugadores, cuerpo técnico, árbitros según el caso) quedan registradas y vinculadas al torneo cuando corresponde.</li>
+            <li><strong>Accesos externos</strong> — Con DNI/PIN se habilita que delegados y árbitros entren solo a lo que les toca.</li>
+            <li><strong>Antes del partido</strong> — Se pueden asignar árbitros a los partidos y generarse la planilla con planteles.</li>
+            <li><strong>Resultados</strong> — Se cargan los goles y datos del partido; el sistema actualiza puntos, posiciones y estadísticas.</li>
+            <li><strong>Sitio público</strong> — La portada y las páginas “Tablas”, “Fixture”, “Estadísticas”, etc., muestran esos datos al visitante.</li>
+        </ol>
+    </div>
+    <p class="muted">Los <strong>descuentos de puntos</strong>, <strong>boletines</strong>, <strong>descargas</strong> y <strong>publicidad</strong> son capas aparte: no cambian el fixture, pero sí lo que ve el público o la tabla final.</p>
+</section>
+
+<section id="modulos">
+    <h2>Módulos del panel — qué hacés en cada uno</h2>
+    <p class="muted">Debajo, “Acceso” indica quién puede usar el módulo en condiciones normales.</p>
+
+    <section class="modulo" id="mod-torneos">
+        <h2>Torneos</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Crear torneos, activarlos o desactivarlos, marcar cuál es el <strong>torneo predeterminado</strong> (el que ve por defecto el sitio público y muchas pantallas), años, estado y parámetros que definen si el sistema lo trata más como “liga” (18 u 20 equipos por división) o como “copa”.</p>
+        <p><strong>Flujo.</strong> Sin torneo activo y predeterminado, el resto del sistema tiene poco contexto. Lo primero suele ser tener al menos un torneo activo y bien marcado.</p>
+    </section>
+
+    <section class="modulo" id="mod-desempates">
+        <h2>Desempates</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Definir el <strong>orden de criterios</strong> cuando dos equipos empatan en puntos (por ejemplo diferencia de goles, enfrentamiento directo, etc., según lo que la federación use en cada torneo).</p>
+        <p><strong>Flujo.</strong> Afecta cómo se ordenan las tablas de posiciones cuando hay empates. Se configura <strong>por torneo</strong>.</p>
+    </section>
+
+    <section class="modulo" id="mod-plantillas">
+        <h2>Plantillas de fixture</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Guardar el esquema de cruces tipo “todos contra todos” para <strong>18 u 20 equipos</strong> por fecha. Cuando se genera o recarga el fixture del torneo, el sistema apoya en estas plantillas.</p>
+        <p><strong>Flujo.</strong> Clubes → equipos numerados → carga de fixture usa la plantilla que coincida con la cantidad de equipos de la división.</p>
+    </section>
+
+    <section class="modulo" id="mod-clubes">
+        <h2>Clubes</h2>
+        <span class="acceso admin">Administrador o permiso “Clubes”</span>
+        <p><strong>Para qué sirve.</strong> Alta y edición de clubes: nombre, escudo, datos de contacto, etc. Los clubes son la base sobre la que se arman los <strong>equipos del torneo</strong>.</p>
+        <p><strong>Flujo.</strong> Primero existen los clubes; después, en el armado del torneo, se inscriben equipos ligados a esos clubes.</p>
+    </section>
+
+    <section class="modulo" id="mod-cargar-fixture">
+        <h2>Cargar fixture</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Volcar en bloque los partidos del calendario para una división (o varias) según la plantilla. Es la carga “masiva” inicial o de regeneración del calendario.</p>
+        <p><strong>Flujo.</strong> Torneo y equipos listos → acá aparecen los <strong>partidos</strong> en la base → luego se pueden ajustar fechas en “Fixture”.</p>
+    </section>
+
+    <section class="modulo" id="mod-fixture">
+        <h2>Fixture (gestión)</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Administrar <strong>fechas de juego</strong> (calendario real: qué día corresponde cada fecha), revisar partidos, reprogramar si hace falta y ver el fixture completo.</p>
+        <p><strong>Flujo.</strong> Lo que acá se guarda alimenta la <strong>fecha visible en el sitio público</strong>, la elección de “fecha actual” en resultados y la lógica de “próxima fecha / anterior”.</p>
+    </section>
+
+    <section class="modulo" id="mod-copa-asignar">
+        <h2>Copa: asignar clubes</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> En torneos que el sistema reconoce como <strong>copa</strong> (no son ligas de 18/20), elegir qué clubes entran y generar la primera ronda de partidos.</p>
+        <p><strong>Flujo.</strong> Torneo copa → clubes seleccionados → partidos iniciales de eliminación.</p>
+    </section>
+
+    <section class="modulo" id="mod-copa-llaves">
+        <h2>Copa: llaves / bracket</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Ver la <strong>llave</strong> del torneo copa por categoría, en formato imprimible.</p>
+        <p><strong>Flujo.</strong> Depende de los resultados cargados y del avance de cada llave.</p>
+    </section>
+
+    <section class="modulo" id="mod-personas">
+        <h2>Manejo de personas</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Alta, baja y edición del registro de <strong>personas</strong> (datos personales que usa el fichaje: DNI, nombre, etc.).</p>
+        <p><strong>Flujo.</strong> Una persona puede luego ser fichada a un club/torneo desde <strong>Fichaje</strong>. Sin persona cargada, no hay a quién vincular.</p>
+    </section>
+
+    <section class="modulo" id="mod-fichaje">
+        <h2>Fichaje</h2>
+        <span class="acceso admin">Administrador, permiso “Fichaje” o (en parte del contenido) permisos de listados</span>
+        <p><strong>Para qué sirve.</strong> Inscribir jugadores y cargos al torneo por club y categoría, consultar fichajes, herramientas de búsqueda por DNI, duplicados, informes internos, etc. Es el corazón del “quién puede jugar”.</p>
+        <p><strong>Flujo.</strong> Persona existente → fichaje activo en el torneo → aparece en planillas y carnets → condiciona quién cuenta para el partido.</p>
+    </section>
+
+    <section class="modulo" id="mod-accesos">
+        <h2>Accesos delegados / árbitros</h2>
+        <span class="acceso admin">Administrador o permiso “Accesos de delegados”</span>
+        <p><strong>Para qué sirve.</strong> Habilitar que una persona debe ingresar con <strong>DNI + PIN</strong> como delegado, representante o árbitro. El PIN por defecto suele alinearse con los últimos dígitos del DNI hasta que se cambia.</p>
+        <p><strong>Flujo.</strong> Parte del fichaje (persona en el torneo) → acá se activa el acceso → esa persona ya puede usar <strong>Ingreso</strong> delegado/árbitro. Solo administrador puede ciertas acciones masivas (p. ej. regenerar PINs).</p>
+    </section>
+
+    <section class="modulo" id="mod-arbitros">
+        <h2>Árbitros (fichaje de árbitros)</h2>
+        <span class="acceso admin">Administrador o permiso “Árbitros”</span>
+        <p><strong>Para qué sirve.</strong> Registrar árbitros del torneo / liga de árbitros vinculados a personas, para que luego puedan ser designados a partidos.</p>
+        <p><strong>Flujo.</strong> Personas como árbitros → <strong>Asignación de árbitros</strong> los ubica en partidos → el árbitro abre su planilla.</p>
+    </section>
+
+    <section class="modulo" id="mod-asignacion">
+        <h2>Asignación de árbitros</h2>
+        <span class="acceso admin">Administrador o permiso “Asignación de árbitros”</span>
+        <p><strong>Para qué sirve.</strong> Elegir qué árbitro cubre cada partido en la fecha en juego o la siguiente. Suele trabajarse “día a día”.</p>
+        <p><strong>Flujo.</strong> Fixture con partidos → acá se guarda quién dirige → el árbitro ve ese partido en su acceso.</p>
+    </section>
+
+    <section class="modulo" id="mod-recusas">
+        <h2>Recusar árbitros</h2>
+        <span class="acceso admin">Mismo criterio que asignación de árbitros</span>
+        <p><strong>Para qué sirve.</strong> Registrar que un <strong>club</strong> no acepta a un determinado árbitro en el torneo, para tenerlo en cuenta al designar.</p>
+        <p><strong>Flujo.</strong> Información de club + árbitro → limita o alerta en la asignación.</p>
+    </section>
+
+    <section class="modulo" id="mod-planilla">
+        <h2>Planilla de juego</h2>
+        <span class="acceso admin">Administrador, permiso “Fichaje”, delegado o árbitro (con alcance distinto cada uno)</span>
+        <p><strong>Para qué sirve.</strong> Imprimir o completar la planilla del partido: equipos, jugadores fichados, espacio para goles y datos del encuentro según el diseño del sistema.</p>
+        <p><strong>Flujo.</strong> Partido + fichajes → planilla. El <strong>árbitro</strong> normalmente solo ve partidos donde fue designado; el <strong>delegado</strong> ve lo relacionado a su club según reglas de la pantalla.</p>
+    </section>
+
+    <section class="modulo" id="mod-planillas-guardadas">
+        <h2>Planillas guardadas</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Consultar planillas que fueron guardadas en el sistema y volver a abrirlas.</p>
+        <p><strong>Flujo.</strong> Histórico de trabajo con planillas; útil para auditoría o recuperar un documento ya generado.</p>
+    </section>
+
+    <section class="modulo" id="mod-resultados">
+        <h2>Cargar resultados</h2>
+        <span class="acceso admin">Administrador, permiso “Cargar resultados”, o delegado (en su ámbito)</span>
+        <p><strong>Para qué sirve.</strong> Ingresar el marcador y datos del partido por fecha y categoría. Es la pantalla principal de “qué pasó en la cancha” para actualizar el torneo.</p>
+        <p><strong>Flujo.</strong> Al guardar, el sistema recalcula <strong>posiciones</strong>, puntos y estadísticas que después ven el público y otros informes. La fecha sugerida sigue el calendario (hoy, anterior a la próxima, etc.).</p>
+    </section>
+
+    <section class="modulo" id="mod-carga-full">
+        <h2>Carga resultados full</h2>
+        <span class="acceso admin">Mismo que cargar resultados</span>
+        <p><strong>Para qué sirve.</strong> Cargar resultados usando el enfoque de <strong>planilla de juego completa</strong> (útil cuando se trabaja con el mismo esquema que la planilla física o digital extendida).</p>
+        <p><strong>Flujo.</strong> Paralelo a “Cargar resultados”: también impacta tablas y posiciones.</p>
+    </section>
+
+    <section class="modulo" id="mod-recalcular">
+        <h2>Recalcular posiciones</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Forzar que el sistema vuelva a calcular tablas con la <strong>misma lógica</strong> que cuando se guardan resultados (por si hubo correcciones manuales en base de datos o inconsistencias).</p>
+        <p><strong>Flujo.</strong> No reemplaza cargar resultados; <strong>reprocesa</strong> lo ya existente.</p>
+    </section>
+
+    <section class="modulo" id="mod-pendientes">
+        <h2>Partidos pendientes</h2>
+        <span class="acceso admin">Administrador o quien tenga permisos de resultados / listados según configuración del panel</span>
+        <p><strong>Para qué sirve.</strong> Listar partidos cuya <strong>fecha de juego ya pasó</strong> (o es hoy) y aún <strong>no tienen resultado</strong> cargado. Ayuda a no olvidar cargas.</p>
+        <p><strong>Flujo.</strong> Fixture con fechas + partidos sin resultado → guía hacia “Cargar resultados”.</p>
+    </section>
+
+    <section class="modulo" id="mod-descuentos">
+        <h2>Manejo de descuentos</h2>
+        <span class="acceso admin">Administrador o permiso “Descuentos”</span>
+        <p><strong>Para qué sirve.</strong> Aplicar <strong>descuentos de puntos</strong> a equipos (sanciones deportivas, tablas oficiales vs promocionales, etc. según configuración del torneo).</p>
+        <p><strong>Flujo.</strong> Los puntos “netos” que ve el público pueden ser puntos ganados en cancha menos descuentos registrados acá.</p>
+    </section>
+
+    <section class="modulo" id="mod-boletines">
+        <h2>Boletines</h2>
+        <span class="acceso admin">Administrador o permiso “Boletines”</span>
+        <p><strong>Para qué sirve.</strong> Subir PDF (u organizar boletines informativos, tribunal, comité). Lo publicado aparece en la sección pública <strong>Boletines</strong>.</p>
+        <p><strong>Flujo.</strong> Archivo en el servidor → enlace en la web pública.</p>
+    </section>
+
+    <section class="modulo" id="mod-descargas">
+        <h2>Descargas</h2>
+        <span class="acceso admin">Administrador o permiso “Descargas”</span>
+        <p><strong>Para qué sirve.</strong> Subir reglamentos, planillas vacías, instructivos (PDF, Word, Excel). El visitante los baja desde <strong>Descargas</strong> en el menú público.</p>
+        <p><strong>Flujo.</strong> Independiente del resultado de los partidos; es material institucional.</p>
+    </section>
+
+    <section class="modulo" id="mod-publicidad">
+        <h2>Publicidad y notas</h2>
+        <span class="acceso admin">Administrador o permiso “Publicidad”</span>
+        <p><strong>Para qué sirve.</strong> Colocar <strong>banners, logos y notas</strong> en huecos de la portada y gestionar detalles enlazados (páginas tipo nota web).</p>
+        <p><strong>Flujo.</strong> No modifica el torneo; cambia la presentación del <strong>inicio</strong> para visitantes y patrocinadores.</p>
+    </section>
+
+    <section class="modulo" id="mod-listados">
+        <h2>Listados</h2>
+        <span class="acceso admin">Administrador o permisos “Listados” / “Listados admin”</span>
+        <p><strong>Para qué sirve.</strong> Punto de entrada a <strong>reportes e impresiones</strong> del sistema (listados de jugadores, datos administrativos, etc., según lo enlazado en esa página).</p>
+        <p><strong>Flujo.</strong> Lectura y exportación de datos ya cargados; no reemplaza fichaje ni resultados.</p>
+    </section>
+
+    <section class="modulo" id="mod-listado-representantes">
+        <h2>Listado de representantes</h2>
+        <span class="acceso admin">Administrador o delegado/representante autenticado</span>
+        <p><strong>Para qué sirve.</strong> Buscar representantes por nombre, club, división y obtener datos de contacto (p. ej. WhatsApp) para coordinación entre clubes.</p>
+        <p><strong>Flujo.</strong> Datos que vienen del fichaje / personas habilitadas como representantes.</p>
+    </section>
+
+    <section class="modulo" id="mod-informes-jornadas">
+        <h2>Informes jornadas (ver)</h2>
+        <span class="acceso admin">Administrador o usuario con permiso de informes (no delegado en esta pantalla)</span>
+        <p><strong>Para qué sirve.</strong> Ver los <strong>informes de jornada</strong> que cargaron los clubes (incidencias, comentarios, etc.).</p>
+        <p><strong>Flujo.</strong> Delegado carga en “Carga de informes” → acá la administración revisa el consolidado.</p>
+    </section>
+
+    <section class="modulo" id="mod-informes-carga">
+        <h2>Carga de informes de jornadas</h2>
+        <span class="acceso admin">Administrador o delegado</span>
+        <p><strong>Para qué sirve.</strong> Subir o completar el informe de la jornada del <strong>propio club</strong> (delegado) o gestionar informes en nombre de clubes (admin según pantalla).</p>
+        <p><strong>Flujo.</strong> Información cualitativa párrafo por fecha/club; complementa a los resultados numéricos.</p>
+    </section>
+
+    <section class="modulo" id="mod-informes-arbitros">
+        <h2>Carga informes de árbitros</h2>
+        <span class="acceso admin">Administrador o permiso “Informes árbitros”</span>
+        <p><strong>Para qué sirve.</strong> Reservado para informes relacionados a árbitros. <strong>Estado actual del sistema:</strong> la pantalla puede mostrarse como “en construcción” hasta que se defina el formulario definitivo.</p>
+    </section>
+
+    <section class="modulo" id="mod-carnets">
+        <h2>Ver carnets / Escanear jugador</h2>
+        <span class="acceso admin">Administrador, delegado o quien tenga permiso de planillas/carnets (no árbitro en estas tarjetas del panel)</span>
+        <p><strong>Para qué sirve.</strong> Consultar carnet digital del jugador y, con <strong>Escanear jugador</strong>, leer el código del carnet para verificar fichaje en el torneo vigente.</p>
+        <p><strong>Flujo.</strong> Fichaje aprobado → carnet visible; el escaneo cruza DNI/QR con datos del torneo.</p>
+    </section>
+
+    <section class="modulo" id="mod-export-import">
+        <h2>Exportar / importar torneo</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Generar un archivo de datos de un torneo para migrarlo a otro servidor, o importar un torneo exportado previamente.</p>
+        <p><strong>Flujo.</strong> Copia de seguridad <strong>específica de torneo</strong>, distinta del backup general.</p>
+    </section>
+
+    <section class="modulo" id="mod-backup">
+        <h2>Backup / restore</h2>
+        <span class="acceso admin">Administrador o permiso “Backup / Restore”</span>
+        <p><strong>Para qué sirve.</strong> Descargar respaldo de la base de datos (completo o personalizado) y restaurar desde un archivo autorizado por el sistema.</p>
+        <p><strong>Flujo.</strong> Operación sensible: conviene hacerla en ventanas de mantenimiento y conservar copias en lugar seguro.</p>
+    </section>
+
+    <section class="modulo" id="mod-verificar">
+        <h2>Verificar esquema</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Comprobar si faltan tablas o columnas que el código espera (después de migraciones manuales o restores parciales).</p>
+        <p><strong>Flujo.</strong> Diagnóstico técnico-administrativo; indica si hay que ejecutar algún script SQL de migración.</p>
+    </section>
+
+    <section class="modulo" id="mod-visitas">
+        <h2>Visitas</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Ver y ajustar el <strong>contador de visitas</strong> que muestra la cabecera del sitio público.</p>
+        <p><strong>Flujo.</strong> Solo afecta el número mostrado al público, no el torneo.</p>
+    </section>
+
+    <section class="modulo" id="mod-usuarios">
+        <h2>Manejo de usuarios</h2>
+        <span class="acceso admin">Administrador o usuario al que se le asignó explícitamente el permiso de gestión de usuarios</span>
+        <p><strong>Para qué sirve.</strong> Crear usuarios del sistema, asignarles nivel y <strong>permisos</strong> (qué tarjetas ven en el panel). Suele requerir verificación extra para operaciones sensibles.</p>
+        <p><strong>Flujo.</strong> Define quién puede cargar resultados, editar clubes, etc., sin ser administrador pleno.</p>
+    </section>
+
+    <section class="modulo" id="mod-auditoria">
+        <h2>Registro de auditoría</h2>
+        <span class="acceso admin">Solo administrador</span>
+        <p><strong>Para qué sirve.</strong> Ver un historial de <strong>acciones importantes</strong> (quién hizo qué y cuándo) para transparencia y soporte.</p>
+        <p><strong>Flujo.</strong> Las pantallas que usan auditoría van dejando rastro automáticamente.</p>
+    </section>
+
+    <section class="modulo" id="mod-sitio">
+        <h2>Ver sitio público</h2>
+        <span class="acceso admin">Cualquiera con panel</span>
+        <p><strong>Para qué sirve.</strong> Abrir la portada en una pestaña nueva para comprobar cómo ve el público tablas, fixture y el torneo predeterminado.</p>
+    </section>
+</section>
+
+<section id="delegados">
+    <h2>Panel si sos delegado o representante</h2>
+    <p>Ingresás con DNI y PIN. El sistema te asocia a <strong>un club</strong> y <strong>un torneo</strong>. No ves la configuración global del torneo ni datos de otros clubes salvo las pantallas expresamente compartidas (p. ej. listado de representantes).</p>
+    <p><strong>Tareas típicas:</strong></p>
+    <ul>
+        <li><strong>Cargar resultados</strong> — De los partidos de tu club (según cómo esté armada la pantalla para delegados).</li>
+        <li><strong>Carga de informes de jornadas</strong> — Comentarios o incidencias del partido para tu institución.</li>
+        <li><strong>Listado de representantes</strong> — Contactar otros clubes.</li>
+        <li><strong>Ver carnets / Escanear jugador</strong> — Control en predio.</li>
+    </ul>
+    <p class="muted">Si tu acceso fue deshabilitado en “Accesos delegados”, el sistema cerrará la sesión y pedirá que consulten con la administración.</p>
+</section>
+
+<section id="arbitros">
+    <h2>Panel si sos árbitro</h2>
+    <p>Ingresás con DNI y PIN. El mensaje del panel recuerda que el PIN suele alinearse con los últimos dígitos del DNI hasta que la administración lo cambia.</p>
+    <p><strong>Tarea principal:</strong> abrir la <strong>Planilla de juego</strong> solo de los partidos en los que el administrador te <strong>designó</strong> en “Asignación de árbitros”.</p>
+    <p class="muted">No gestionás tablas, clubes ni resultados globales: el foco es el encuentro asignado.</p>
+</section>
+
+<footer>
+    <p>Manual de usuario detallado FADI. Para una lista compacta de archivos y menús públicos: <a href="MANUAL_SISTEMA_FADI.html">MANUAL_SISTEMA_FADI.html</a> o <a href="MANUAL_SISTEMA_FADI.txt">MANUAL_SISTEMA_FADI.txt</a>.</p>
+</footer>
+
+</body>
+</html>

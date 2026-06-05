@@ -1,0 +1,97 @@
+================================================================================
+  MANUAL DEL SISTEMA FADI (texto plano)
+  Referencia rápida — actualizar si cambian pantallas o permisos
+================================================================================
+  Manual detallado para operadores (HTML, sin menú de archivos): abrir
+  MANUAL_USUARIO_FADI_DETALLADO.html en el navegador.
+================================================================================
+
+--- SITIO PÚBLICO: CABECERA ---
+- Logo, nombre, visitas (escritorio), selector de torneo (torneos activos).
+- Con sesión: usuario, "Mis datos", "Panel". Sin sesión: INGRESAR → ingreso.php
+
+--- MENÚ PRINCIPAL (header_publico.php / index) ---
+  Inicio              → index.php
+  Tablas              → ver_tablas.php
+  Fixture             → ver_fixture.php
+  Cómo llegar         → comollegar.php
+  Boletines           → ver_boletines.php
+  Notas               → notascompleta.php
+  Descargas           → ver_descargas.php
+  Estadísticas        → estadisticas.php  (hub; detalle en ver_estadisticas.php)
+  [logueado] Mis datos → mis_datos.php
+  [logueado] Panel     → admin.php
+
+--- INICIO (index.php) ---
+- Torneo: selector o predeterminado. Contenido puede actualizarse por AJAX.
+- LIGA: tabla general, resultados fecha, fixture, publicidad, tabla por categoría,
+  resultados por categoría (orden y bloques según configuración).
+- COPA: layout distinto (sin mismos bloques que liga 18/20).
+
+--- ESTADÍSTICAS (estadisticas.php → ver_estadisticas.php) ---
+  solo_campania=1           Campaña x club
+  solo_tablas_unificadas=1  Tablas unificadas
+  solo_tablas_jornada=1     Tablas x jornadas clubes
+  solo_tablas_categoria=1   Tablas x jornadas categorías
+  solo_promedio_gol=1       Promedio de gol
+  solo_valla_menos_vencida=1  Valla menos vencida
+  solo_invictos=1           Invictos
+  (sin parámetro)           Vista combinada "todas en una"
+
+--- SESIÓN ---
+  ingreso.php, login.php, login_delegado.php, mis_datos.php, logout.php
+
+================================================================================
+  PANEL admin.php — MÓDULOS (archivo PHP)
+================================================================================
+  torneos.php                    Torneos
+  admin_desempate_torneo.php     Desempates
+  clubes.php                     Clubes
+  fichaje.php                    Fichaje
+  arbitros.php                   Árbitros
+  asignacion_arbitros.php        Asignación árbitros
+  recusas_arbitros.php           Recusas
+  planilla_juego.php             Planilla de juego
+  planillas_guardadas.php        Planillas guardadas
+  resultados.php                 Cargar resultados
+  carga_full_planilla.php        Carga resultados full
+  admin_recalcular_posiciones.php  Recalcular posiciones
+  partidos_pendientes.php        Partidos pendientes
+  descuentos.php                 Descuentos
+  boletines.php                  Boletines (admin)
+  descargas.php                  Descargas (admin)
+  listados_admin.php             Listados
+  copa_equipos.php               Copa: asignar clubes
+  copa_llaves.php                Copa: llaves
+  listado_representantes.php     Listado representantes
+  publicidad_bloques_admin.php   Publicidad y notas
+  informes_jornadas_admin.php    Ver informes jornadas
+  informes_delegados.php         Carga informes jornadas
+  informes_arbitros.php          Informes árbitros
+  plantillas_fixture.php         Plantillas fixture
+  torneo_export.php / torneo_import.php  Export / import torneo
+  cargar_fixture.php             Cargar fixture
+  fixture.php                    Fixture (gestión)
+  verificar_esquema.php          Verificar esquema BD
+  visitas_admin.php              Visitas
+  usuarios_admin.php             Usuarios
+  personas_admin.php             Personas
+  audit_log.php                  Auditoría
+  accesos_delegados.php          Accesos delegados/árbitros
+  backup_restore.php             Backup / restore
+  ver_carnets.php                Ver carnets
+  scan_jugador.php               Escanear jugador (QR)
+  index.php (enlace)             Ver sitio público
+
+--- ROLES (resumen) ---
+- Administrador: acceso a módulos "solo admin".
+- Usuario con permisos: según flags (clubes, fichaje, resultados, etc.).
+- Delegado: panel acotado (informes, representantes, carnets según caso).
+- Árbitro: planillas asignadas; login DNI+PIN.
+
+--- ERRORES DE PERMISO ---
+  admin.php?error=sin_permisos
+
+================================================================================
+  Abrir MANUAL_SISTEMA_FADI.html en el navegador para versión con tablas e índice.
+================================================================================

@@ -1,0 +1,3641 @@
+/* FADI Juego — estilos mínimos */
+.fadijuego-admin-menu .btn {
+  border-radius: 0.375rem;
+}
+.prode-partido-card {
+  border-left: 4px solid #0d6efd;
+}
+.pick-group .btn-check:checked + .btn-outline-primary {
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* ========== Prode — boleta compacta (mobile + desktop) ========== */
+body.prode-skin {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif;
+}
+
+body.prode-skin.bg-light {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(20, 184, 166, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 10% 30%, rgba(59, 130, 246, 0.12), transparent 50%),
+    linear-gradient(168deg, #070b14 0%, #111a2e 38%, #0c2826 100%) fixed !important;
+  min-height: 100vh;
+}
+
+body.prode-skin .navbar.navbar-dark.bg-primary {
+  background: linear-gradient(92deg, rgba(15, 118, 110, 0.95) 0%, rgba(17, 94, 89, 0.92) 45%, rgba(21, 78, 99, 0.95) 100%) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+body.prode-skin .navbar .fadijuego-navbar-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+body.prode-skin .navbar .fadijuego-navbar-user-wrap {
+  max-width: min(42vw, 13rem);
+}
+
+body.prode-skin .navbar .fadijuego-navbar-user-club {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.prode-skin .navbar .fadijuego-navbar-user {
+  max-width: min(38vw, 11rem);
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .navbar .fadijuego-navbar-user-wrap {
+    max-width: 18rem;
+  }
+
+  body.prode-skin .navbar .fadijuego-navbar-user {
+    max-width: 16rem;
+  }
+}
+
+body.prode-skin main.container {
+  max-width: min(100vw - 1.25rem, 42rem);
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 768px) {
+  body.prode-skin main.container {
+    max-width: min(100vw - 2rem, 46rem);
+  }
+}
+
+.prode-header {
+  color: #f8fafc;
+}
+
+.prode-title {
+  font-size: clamp(1.05rem, 3.2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.prode-lead {
+  font-size: clamp(0.75rem, 2.2vw, 0.82rem);
+  line-height: 1.5;
+  opacity: 0.88;
+  max-width: 36rem;
+}
+
+.prode-header__link {
+  color: #5eead4;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.45);
+}
+.prode-header__link:hover {
+  color: #ccfbf1;
+  border-bottom-color: rgba(204, 251, 241, 0.7);
+}
+
+.prode-alert {
+  border-radius: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.prode-ronda-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: #f1f5f9;
+  font-size: 0.78rem;
+  backdrop-filter: blur(8px);
+}
+
+.prode-ronda-pill__main {
+  font-weight: 700;
+}
+
+.prode-ronda-pill__meta {
+  opacity: 0.82;
+  font-size: 0.72rem;
+}
+
+.prode-ronda-pill .badge {
+  font-size: 0.65rem;
+  padding: 0.2em 0.45em;
+}
+
+/* Página boletas de otros (misma sensación de ancho que ranking / Prode) */
+body.prode-skin main .prode-boletas-otros-page {
+  max-width: min(100%, 72rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.prode-skin main .prode-boletas-otros-page .form-select,
+body.prode-skin main .prode-boletas-otros-page .form-label {
+  color: #f8fafc;
+}
+
+body.prode-skin main .prode-boletas-otros-page .form-select {
+  background-color: rgba(15, 23, 42, 0.78);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.prode-carga-cta {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(0.78rem, 2.5vw, 0.95rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fb923c;
+  text-shadow: 0 0 18px rgba(251, 146, 60, 0.35);
+}
+
+.prode-locked-note {
+  color: rgba(248, 250, 252, 0.8);
+  font-size: 0.78rem;
+}
+
+.prode-boleta-wrap {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 48px rgba(0, 0, 0, 0.35);
+  color: #0f172a;
+}
+
+@media (min-width: 576px) {
+  .prode-boleta-wrap {
+    padding: 0.65rem;
+  }
+}
+
+.prode-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+@media (min-width: 576px) {
+  .prode-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+}
+
+.prode-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.75rem;
+  padding: 0.38rem 0.32rem 0.32rem;
+  text-align: center;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 0.65rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 14px rgba(15, 23, 42, 0.06);
+}
+
+.prode-stat-card__label {
+  width: 100%;
+  font-size: 0.56rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* Chip “EN JUEGO” (título sección o pie de ficha de puntos) */
+.prode-stat-card__label-en-juego,
+.prode-stat-card__en-juego-badge {
+  display: inline-block;
+  margin-left: 0.18em;
+  padding: 0.12em 0.42em 0.1em;
+  border-radius: 0.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72em;
+  color: #0a0a0a;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+  border: 1px solid rgba(120, 53, 15, 0.35);
+  white-space: nowrap;
+  vertical-align: 0.08em;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.prode-stat-card__en-juego-badge {
+  margin-left: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+
+body.prode-skin .prode-stats .prode-stat-card__label-en-juego,
+body.prode-skin .prode-stats .prode-stat-card__en-juego-badge {
+  color: #0a0a0a;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+  border-color: rgba(120, 53, 15, 0.4);
+}
+
+/* Ficha “puntos acumulados del torneo” en el bloque de stats */
+.prode-stat-card--acum-torneo {
+  position: relative;
+}
+
+.prode-stat-card--acum-torneo::before {
+  content: '';
+  position: absolute;
+  top: 0.28rem;
+  left: 0.35rem;
+  right: 0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(234, 88, 12, 0.35), rgba(251, 191, 36, 0.65), rgba(234, 88, 12, 0.35));
+  pointer-events: none;
+}
+
+.prode-stat-card--acum-torneo .prode-stat-card__label {
+  color: #57534e;
+  font-weight: 800;
+}
+
+.prode-stat-card--acum-torneo .prode-stat-card__unit {
+  color: #78716c;
+  letter-spacing: 0.08em;
+}
+
+.prode-stat-card--fecha-lider,
+.prode-stat-card--torneo-lider {
+  align-items: stretch;
+  text-align: left;
+  min-height: 5.9rem;
+  padding: 0.52rem 0.48rem 0.42rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: linear-gradient(158deg, #ffffff 0%, #f8fafc 45%, #eef2f7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 22px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.prode-stat-card--fecha-lider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2dd4bf, #14b8a6, #0f766e);
+  opacity: 0.9;
+}
+
+.prode-stat-card--torneo-lider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #fcd34d, #f59e0b, #ea580c);
+  opacity: 0.95;
+}
+
+/* Fichas “tus puntos” (misma silueta que copa / torneo del strip) */
+.prode-stat-card--mis-puntos-fecha,
+.prode-stat-card--mis-puntos-torneo {
+  align-items: stretch;
+  text-align: left;
+  min-height: 5.9rem;
+  padding: 0.52rem 0.48rem 0.42rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: linear-gradient(158deg, #ffffff 0%, #f8fafc 45%, #eef2f7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 22px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.prode-stat-card--mis-puntos-fecha::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2dd4bf, #14b8a6, #0f766e);
+  opacity: 0.9;
+}
+
+.prode-stat-card--mis-puntos-torneo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #fcd34d, #f59e0b, #ea580c);
+  opacity: 0.95;
+}
+
+.prode-stat-card__mis-puntos-hero-num {
+  margin: 0;
+  padding: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  text-align: left;
+}
+
+@media (min-width: 576px) {
+  .prode-stat-card__mis-puntos-hero-num {
+    font-size: 1.52rem;
+  }
+}
+
+.prode-stat-card__rank-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.prode-stat-card__rank-icon {
+  flex-shrink: 0;
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  line-height: 1;
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.55),
+    0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.prode-stat-card__rank-icon--copa {
+  background: linear-gradient(155deg, #ecfdf5 0%, #5eead4 38%, #0d9488 100%);
+  border: 1px solid rgba(13, 148, 136, 0.38);
+}
+
+.prode-stat-card__rank-icon--medalla {
+  background: linear-gradient(155deg, #fffbeb 0%, #fde68a 42%, #f59e0b 100%);
+  border: 1px solid rgba(217, 119, 6, 0.42);
+}
+
+@media (min-width: 576px) {
+  .prode-stat-card__rank-icon {
+    width: 3.45rem;
+    height: 3.45rem;
+    font-size: 2.1rem;
+    border-radius: 1.1rem;
+  }
+}
+
+.prode-stat-card__rank-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.prode-stat-card--fecha-lider .prode-stat-card__puesto1,
+.prode-stat-card--torneo-lider .prode-stat-card__puesto1 {
+  margin: 0;
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.prode-stat-card--fecha-lider .prode-stat-card__lider-nombre,
+.prode-stat-card--torneo-lider .prode-stat-card__lider-nombre {
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  max-width: 100%;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.prode-stat-card__rank-mio {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.28rem 0.45rem;
+  margin-top: 0.42rem;
+  padding-top: 0.38rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+  width: 100%;
+}
+
+.prode-stat-card__rank-mio .prode-stat-card__value {
+  font-size: 1.28rem;
+  min-height: 0;
+  line-height: 1;
+}
+
+.prode-stat-card__rank-mio .prode-stat-card__unit {
+  margin-top: 0;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+}
+
+/* Fichas copa / medalla: “PUESTO 1” + segunda línea + nombre líder */
+.prode-stat-card__rank-puesto-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.06rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.prode-stat-card__rank-puesto-l1,
+.prode-stat-card__rank-puesto-l2 {
+  margin: 0;
+  padding: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #64748b;
+}
+
+.prode-stat-card__rank-puesto-l1 {
+  font-size: 0.58rem;
+}
+
+.prode-stat-card__rank-puesto-l2 {
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+}
+
+.prode-stat-card__rank-mio--torneo-pos {
+  justify-content: center;
+}
+
+.prode-stat-card__tu-pos-torneo {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.prode-stat-card__tu-pos-torneo strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Puntos del líder (referencia mockup “18 pts” / “512 pts”) */
+.prode-stat-card__lider-puntos {
+  display: block;
+  margin-top: 0.06rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+/* Strip de stats estilo dashboard oscuro (prode-skin) */
+body.prode-skin .prode-stats-strip--dark,
+body.prode-skin .prode-boleta-wrap.prode-stats-strip--dark {
+  background: linear-gradient(165deg, rgba(8, 18, 32, 0.94) 0%, rgba(4, 10, 18, 0.9) 100%);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 1rem;
+  padding: 0.55rem 0.48rem 0.48rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 44px rgba(0, 0, 0, 0.48);
+  color: #e2e8f0;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stats {
+  gap: 0.45rem;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stats > .prode-stat-card:not(.prode-stat-card--fecha-lider):not(.prode-stat-card--torneo-lider):not(.prode-stat-card--mis-puntos-fecha):not(.prode-stat-card--mis-puntos-torneo) {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(71, 85, 105, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__label {
+  color: rgba(148, 163, 184, 0.95);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__value {
+  color: #f8fafc;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__unit {
+  color: rgba(148, 163, 184, 0.88);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--fecha-lider,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--torneo-lider,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--mis-puntos-fecha,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--mis-puntos-torneo {
+  background: linear-gradient(160deg, rgba(20, 32, 48, 0.97) 0%, rgba(10, 18, 28, 0.95) 100%);
+  border: 1px solid rgba(71, 85, 105, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 22px rgba(0, 0, 0, 0.38);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--fecha-lider .prode-stat-card__rank-puesto-l1,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--mis-puntos-fecha .prode-stat-card__rank-puesto-l1 {
+  color: #5eead4;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--fecha-lider .prode-stat-card__rank-puesto-l2,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--mis-puntos-fecha .prode-stat-card__rank-puesto-l2 {
+  color: rgba(226, 232, 240, 0.78);
+  letter-spacing: 0.06em;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--torneo-lider .prode-stat-card__rank-puesto-l1,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--mis-puntos-torneo .prode-stat-card__rank-puesto-l1 {
+  color: #fcd34d;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--torneo-lider .prode-stat-card__rank-puesto-l2,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--mis-puntos-torneo .prode-stat-card__rank-puesto-l2 {
+  color: rgba(251, 191, 36, 0.88);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--fecha-lider .prode-stat-card__lider-nombre,
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--torneo-lider .prode-stat-card__lider-nombre {
+  color: #f8fafc;
+  font-size: 0.82rem;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__mis-puntos-hero-num {
+  color: #f8fafc;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__lider-puntos {
+  color: rgba(148, 163, 184, 0.95);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__tu-pos-torneo {
+  color: rgba(148, 163, 184, 0.92);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__tu-pos-torneo strong {
+  color: #34d399;
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__rank-mio {
+  border-top-color: rgba(71, 85, 105, 0.55);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__rank-icon--copa {
+  background: linear-gradient(155deg, rgba(20, 83, 45, 0.55) 0%, rgba(6, 95, 70, 0.88) 100%);
+  border-color: rgba(45, 212, 191, 0.38);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card__rank-icon--medalla {
+  background: linear-gradient(155deg, rgba(120, 53, 15, 0.5) 0%, rgba(180, 83, 9, 0.82) 100%);
+  border-color: rgba(251, 191, 36, 0.42);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+body.prode-skin .prode-stats-strip--dark a.prode-stat-card--link:hover {
+  border-color: rgba(94, 234, 212, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+body.prode-skin .prode-stats-strip--dark a.prode-stat-card--link.prode-stat-card--fecha-lider:hover {
+  border-color: rgba(45, 212, 191, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 28px rgba(13, 148, 136, 0.28);
+}
+
+body.prode-skin .prode-stats-strip--dark a.prode-stat-card--link.prode-stat-card--torneo-lider:hover {
+  border-color: rgba(251, 191, 36, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 28px rgba(180, 83, 9, 0.25);
+}
+
+body.prode-skin .prode-stats-strip--dark .prode-stat-card--acum-torneo::before {
+  opacity: 0.9;
+}
+
+.prode-stat-card__value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  min-height: 1.15em;
+}
+
+@media (min-width: 576px) {
+  .prode-stat-card__value {
+    font-size: 1.5rem;
+  }
+}
+
+.prode-stat-card__unit {
+  margin-top: 0.12rem;
+  font-size: 0.54rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.prode-stat-card--placeholder {
+  min-height: 4.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-style: dashed;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: none;
+}
+
+a.prode-stat-card--link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.08s ease;
+}
+
+a.prode-stat-card--link:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 18px rgba(13, 148, 136, 0.12);
+}
+
+/* Por encima de --link:hover (misma especificidad base; +1 clase) */
+a.prode-stat-card--link.prode-stat-card--fecha-lider:hover {
+  border-color: rgba(45, 212, 191, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 28px rgba(13, 148, 136, 0.12);
+}
+
+a.prode-stat-card--link.prode-stat-card--torneo-lider:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 28px rgba(234, 88, 12, 0.1);
+}
+
+a.prode-stat-card--link:active {
+  transform: scale(0.98);
+}
+
+a.prode-stat-card--link:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+/* Tablero interior “glass” */
+.prode-board {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.98) 100%);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 16px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.prode-board--oficial {
+  border-color: rgba(180, 83, 9, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 235, 0.95),
+    0 2px 18px rgba(180, 83, 9, 0.08);
+}
+
+.prode-oficial-pendiente {
+  margin: 0;
+  padding: 0.45rem 0.75rem 0.55rem;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: #64748b;
+  text-align: center;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(248, 250, 252, 0.65);
+}
+
+.prode-boleta-table--oficial .prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--oficial {
+  border-style: solid;
+  border-color: #d97706;
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.12) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 5px rgba(217, 119, 6, 0.22);
+}
+
+.prode-boleta-table--oficial .prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--oficial .prode-x-mark {
+  color: #b45309;
+  opacity: 1;
+}
+
+.prode-boleta-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  box-shadow: 0 1px 0 rgba(94, 234, 212, 0.35);
+  text-align: center;
+}
+
+@media (min-width: 576px) {
+  .prode-boleta-head {
+    padding: 0.55rem 0.95rem;
+    gap: 0.4rem;
+  }
+}
+
+.prode-boleta-head__title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-align: center;
+  width: 100%;
+}
+
+.prode-boleta-head__ronda {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: center;
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .prode-boleta-head__ronda {
+    font-size: 1.2rem;
+  }
+}
+
+.prode-boleta-head--pendiente {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  text-align: inherit;
+}
+
+.prode-boleta-head--pendiente .prode-boleta-head__title {
+  flex: 0 1 auto;
+  width: auto;
+  text-align: left;
+}
+
+.prode-boleta-head--pendiente .prode-boleta-head__ronda {
+  flex: 0 1 auto;
+  width: auto;
+  text-align: right;
+}
+
+.prode-boleta-head__pendiente {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(0.68rem, 3.5vw, 1.08rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fcd34d;
+  line-height: 1.15;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+}
+
+@media (min-width: 576px) {
+  .prode-boleta-head__pendiente {
+    font-size: 1.08rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+.prode-table-responsive {
+  border: none;
+  border-radius: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prode-boleta-table {
+  --prode-border: rgba(15, 23, 42, 0.06);
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+  font-size: 0.72rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.prode-boleta-table.table > :not(:first-child) {
+  border-top: none;
+}
+
+@media (min-width: 576px) {
+  .prode-boleta-table {
+    font-size: 0.78rem;
+  }
+}
+
+.prode-col-picks {
+  background: linear-gradient(180deg, rgba(240, 253, 250, 0.85) 0%, rgba(236, 253, 245, 0.45) 100%);
+}
+
+.prode-boleta-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.62rem;
+  border-bottom: none;
+  padding: 0.45rem 0.25rem;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(94, 234, 212, 0.35);
+}
+
+@media (min-width: 576px) {
+  .prode-boleta-table thead th {
+    font-size: 0.68rem;
+    padding: 0.5rem 0.35rem;
+  }
+}
+
+.prode-th-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.prode-th-ico {
+  display: inline-flex;
+  width: 1.35rem;
+  height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  font-size: 0.58rem;
+  color: #cbd5e1;
+}
+
+.prode-th-chip {
+  display: inline-flex;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  font-weight: 800;
+  font-size: 0.65rem;
+  color: #ccfbf1;
+  background: rgba(45, 212, 191, 0.15);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+}
+
+.prode-th-num {
+  width: 1.75rem;
+  text-align: center;
+}
+
+.prode-th-pick {
+  width: 2.35rem;
+  text-align: center;
+}
+
+.prode-boleta-table tbody tr {
+  border-bottom: 1px solid var(--prode-border);
+  transition: background 0.12s ease;
+}
+
+.prode-boleta-table tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prode-boleta-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.prode-td-num {
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-align: center;
+  width: 1.75rem;
+  vertical-align: middle;
+  padding: 0.3rem 0.15rem;
+}
+
+.prode-td-club {
+  vertical-align: middle;
+  padding: 0.28rem 0.28rem;
+  min-width: 0;
+}
+
+.prode-td-club--local {
+  text-align: left;
+  padding-right: 0.08rem;
+}
+
+@media (min-width: 576px) {
+  .prode-td-club {
+    padding: 0.32rem 0.45rem;
+  }
+
+  .prode-td-club--local {
+    padding-right: 0.12rem;
+  }
+}
+
+.prode-club {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.prode-club--local {
+  justify-content: flex-end;
+  flex-direction: row;
+  width: 100%;
+}
+
+.prode-club--local .prode-club__nombre {
+  min-width: 0;
+  text-align: left;
+  flex: 0 1 auto;
+}
+
+.prode-club--visit {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+
+.prode-club__escudo,
+.prode-club__placeholder {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+@media (min-width: 576px) {
+  .prode-club__escudo,
+  .prode-club__placeholder {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.prode-club__placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.62rem;
+  color: #475569;
+  background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+}
+
+.prode-club__nombre {
+  font-weight: 600;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: #0f172a;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 576px) {
+  .prode-club__nombre {
+    font-size: 0.76rem;
+  }
+}
+
+.prode-td-pick {
+  padding: 0.22rem 0.12rem;
+  vertical-align: middle;
+}
+
+.prode-x-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  min-height: 1.85rem;
+  margin: 0 auto;
+  border-radius: 0.35rem;
+  border: 1px dashed rgba(13, 148, 136, 0.4);
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.06s ease;
+  user-select: none;
+}
+
+@media (min-width: 576px) {
+  .prode-x-slot {
+    min-width: 2rem;
+    min-height: 2rem;
+    border-radius: 0.4rem;
+  }
+}
+
+.prode-x-slot:hover {
+  border-color: rgba(13, 148, 136, 0.75);
+  background: rgba(20, 184, 166, 0.07);
+}
+
+.prode-x-slot:focus-within {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 1px;
+}
+
+.prode-x-slot:active:not(.prode-x-slot--readonly) {
+  transform: scale(0.95);
+}
+
+.prode-x-mark {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f766e;
+  opacity: 0.12;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (min-width: 576px) {
+  .prode-x-mark {
+    font-size: 1.05rem;
+  }
+}
+
+.prode-x-slot--on .prode-x-mark,
+.prode-x-slot:has(input:checked) .prode-x-mark {
+  opacity: 1;
+}
+
+.prode-x-slot--on,
+.prode-x-slot:has(input:checked) {
+  border-style: solid;
+  border-width: 1px;
+  border-color: #0d9488;
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.22) 0%, rgba(13, 148, 136, 0.1) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 4px rgba(13, 148, 136, 0.25);
+}
+
+.prode-x-slot--readonly {
+  cursor: default;
+  border-style: dashed;
+  border-color: rgba(100, 116, 139, 0.3);
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.prode-x-slot--readonly.prode-x-slot--on {
+  border-style: solid;
+  border-color: #0d9488;
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.16) 0%, rgba(13, 148, 136, 0.08) 100%);
+}
+
+/* Tu boleta vs resultado oficial: verde si acertó, rojo si no */
+.prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-acierto {
+  border-color: #16a34a;
+  background: linear-gradient(145deg, rgba(74, 222, 128, 0.42) 0%, rgba(22, 163, 74, 0.28) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 5px rgba(22, 163, 74, 0.3);
+}
+
+.prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-acierto .prode-x-mark {
+  color: #166534;
+}
+
+.prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-fallo {
+  border-color: #dc2626;
+  background: linear-gradient(145deg, rgba(252, 165, 165, 0.5) 0%, rgba(220, 38, 38, 0.32) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 5px rgba(220, 38, 38, 0.28);
+}
+
+.prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-fallo .prode-x-mark {
+  color: #991b1b;
+}
+
+.prode-x-slot--readonly:not(.prode-x-slot--on) {
+  min-height: 1.85rem;
+}
+
+.prode-footnote {
+  color: rgba(248, 250, 252, 0.82);
+  font-size: 0.78rem;
+}
+
+.prode-guardar-wrap {
+  text-align: center;
+}
+
+.prode-guardar-wrap--hidden {
+  display: none !important;
+}
+
+.prode-footnote--guardar {
+  max-width: 100%;
+}
+
+.prode-btn-guardar {
+  background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.35rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 12px rgba(13, 148, 136, 0.4);
+}
+.prode-btn-guardar:hover {
+  background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 100%);
+  color: #fff;
+}
+@media (max-width: 575.98px) {
+  .prode-btn-guardar {
+    width: 100%;
+  }
+}
+@media (min-width: 576px) {
+  .prode-btn-guardar {
+    width: auto;
+    min-width: 11rem;
+  }
+}
+
+/* ========== Prode skin — todas las páginas FADI Juego (tablas compactas + móvil) ========== */
+
+body.prode-skin main {
+  color: #e2e8f0;
+}
+
+body.prode-skin main h1,
+body.prode-skin main h2,
+body.prode-skin main h3,
+body.prode-skin main .h1,
+body.prode-skin main .h2,
+body.prode-skin main .h3,
+body.prode-skin main .h4,
+body.prode-skin main .h5,
+body.prode-skin main .h6 {
+  color: #f8fafc;
+}
+
+body.prode-skin main .lead {
+  font-size: 0.92rem;
+  color: rgba(248, 250, 252, 0.88);
+}
+
+body.prode-skin main .text-muted {
+  color: #94a3b8 !important;
+}
+
+body.prode-skin main .card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+
+body.prode-skin main .card-header {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.88rem;
+  padding: 0.45rem 0.65rem;
+}
+
+body.prode-skin main .alert {
+  font-size: 0.82rem;
+  border-radius: 0.65rem;
+  border-width: 1px;
+}
+
+body.prode-skin main .alert-info {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+}
+
+body.prode-skin main .alert-warning {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fef9c3;
+}
+
+body.prode-skin main .alert-danger {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+body.prode-skin main .alert-success {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #d1fae5;
+}
+
+body.prode-skin main .form-label {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+body.prode-skin main .form-control,
+body.prode-skin main .form-select {
+  font-size: 0.88rem;
+  padding: 0.4rem 0.55rem;
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
+body.prode-skin main .form-control:focus,
+body.prode-skin main .form-select:focus {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(45, 212, 191, 0.55);
+  color: #f8fafc;
+  box-shadow: 0 0 0 0.15rem rgba(45, 212, 191, 0.2);
+}
+
+body.prode-skin main .form-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+body.prode-skin main code {
+  font-size: 0.78em;
+  color: #fde68a;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
+
+body.prode-skin main .btn-primary {
+  background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+  border: none;
+  font-size: 0.88rem;
+  padding: 0.45rem 1rem;
+}
+
+body.prode-skin main .btn-outline-primary {
+  border-color: rgba(45, 212, 191, 0.55);
+  color: #5eead4;
+  font-size: 0.85rem;
+  padding: 0.42rem 0.9rem;
+}
+
+body.prode-skin main .btn-outline-primary:hover {
+  background: rgba(45, 212, 191, 0.15);
+  border-color: #5eead4;
+  color: #ccfbf1;
+}
+
+body.prode-skin main .btn-outline-secondary {
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+body.prode-skin main .btn-link {
+  color: #5eead4;
+}
+
+body.prode-skin main .table-responsive:not(.prode-table-responsive) {
+  margin-bottom: 1rem;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0.5rem;
+}
+
+body.prode-skin main .table:not(.prode-boleta-table):not(.prode-rank-table) {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e2e8f0;
+  /* BS 5.3: filas .table-striped usan --bs-table-striped-color (no solo --bs-table-color) */
+  --bs-table-striped-color: #f8fafc;
+  --bs-table-hover-color: #f8fafc;
+  color: var(--bs-table-color);
+  font-size: 0.78rem;
+  margin-bottom: 0.65rem;
+}
+
+body.prode-skin main .table:not(.prode-boleta-table):not(.prode-rank-table) > :not(caption) > * > * {
+  padding: 0.32rem 0.42rem;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main .table:not(.prode-boleta-table):not(.prode-rank-table) {
+    font-size: 0.72rem;
+  }
+
+  body.prode-skin main .table:not(.prode-boleta-table):not(.prode-rank-table) > :not(caption) > * > * {
+    padding: 0.26rem 0.32rem;
+  }
+}
+
+body.prode-skin main .table:not(.prode-boleta-table):not(.prode-rank-table) thead th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.prode-skin main .table-striped:not(.prode-boleta-table):not(.prode-rank-table) > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.035);
+  color: var(--bs-table-striped-color, #f8fafc);
+}
+
+body.prode-skin main .table-hover:not(.prode-boleta-table):not(.prode-rank-table) > tbody > tr:hover > * {
+  --bs-table-hover-bg: rgba(45, 212, 191, 0.08);
+}
+
+body.prode-skin main .badge {
+  font-size: 0.65rem;
+}
+
+body.prode-skin main .list-unstyled li {
+  margin-bottom: 0.25rem;
+}
+
+body.prode-skin footer.border-top {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #94a3b8 !important;
+  font-size: 0.72rem;
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.65rem !important;
+}
+
+body.prode-skin .navbar .navbar-text {
+  font-size: 0.82rem;
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main h1.h3,
+  body.prode-skin main h1.h4 {
+    font-size: 1.15rem;
+  }
+
+  body.prode-skin main .mb-4 {
+    margin-bottom: 1rem !important;
+  }
+
+  body.prode-skin main .mb-3 {
+    margin-bottom: 0.65rem !important;
+  }
+}
+
+body.prode-skin .fadijuego-admin-menu {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.prode-skin .fadijuego-admin-menu .text-secondary {
+  color: #94a3b8 !important;
+}
+
+body.prode-skin .fadijuego-admin-menu__head {
+  margin-bottom: 0.55rem;
+}
+
+body.prode-skin .fadijuego-admin-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* Bootstrap 5 usa --bs-btn-*; sin esto, btn-primary (Panel / abrir fecha) sigue con fondo azul */
+body.prode-skin .fadijuego-admin-menu .btn {
+  --bs-btn-bg: transparent;
+  --bs-btn-color: #a7f3d0;
+  --bs-btn-border-color: rgba(94, 234, 212, 0.38);
+  --bs-btn-hover-bg: rgba(45, 212, 191, 0.08);
+  --bs-btn-hover-border-color: rgba(153, 246, 228, 0.45);
+  --bs-btn-hover-color: #ecfdf5;
+  --bs-btn-focus-shadow-rgb: 94, 234, 212;
+  --bs-btn-active-bg: rgba(45, 212, 191, 0.1);
+  --bs-btn-active-border-color: rgba(153, 246, 228, 0.5);
+  --bs-btn-active-color: #ecfdf5;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: rgba(94, 234, 212, 0.25);
+  --bs-btn-disabled-color: rgba(167, 243, 208, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.2rem;
+  padding: 0.55rem 0.45rem;
+  text-align: center;
+  border-radius: 0.8rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  box-shadow: none;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  color: #a7f3d0 !important;
+}
+
+body.prode-skin .fadijuego-admin-menu .fadijuego-admin-menu__btnform {
+  width: 100%;
+}
+
+body.prode-skin .fadijuego-admin-menu__ico {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+body.prode-skin .fadijuego-admin-menu__label {
+  display: block;
+}
+
+body.prode-skin .fadijuego-admin-menu .btn.btn-primary,
+body.prode-skin .fadijuego-admin-menu .btn.btn-outline-primary {
+  --bs-btn-bg: transparent;
+  --bs-btn-color: #a7f3d0;
+  --bs-btn-border-color: rgba(94, 234, 212, 0.38);
+  --bs-btn-hover-bg: rgba(45, 212, 191, 0.08);
+  --bs-btn-hover-border-color: rgba(153, 246, 228, 0.45);
+  --bs-btn-hover-color: #ecfdf5;
+  --bs-btn-active-bg: rgba(45, 212, 191, 0.1);
+  --bs-btn-active-border-color: rgba(153, 246, 228, 0.5);
+  --bs-btn-active-color: #ecfdf5;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  color: #a7f3d0 !important;
+}
+
+body.prode-skin .fadijuego-admin-menu .btn.btn-primary {
+  font-weight: 800;
+}
+
+body.prode-skin .fadijuego-admin-menu .btn.btn-outline-primary:hover,
+body.prode-skin .fadijuego-admin-menu .btn.btn-primary:hover {
+  background: rgba(45, 212, 191, 0.08) !important;
+  background-image: none !important;
+  border-color: rgba(153, 246, 228, 0.45);
+  color: #ecfdf5 !important;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-admin-menu__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.prode-skin .fadijuego-admin-menu .btn {
+    min-height: 4.6rem;
+    font-size: 0.78rem;
+  }
+
+  body.prode-skin .fadijuego-admin-menu__ico {
+    font-size: 1.12rem;
+  }
+}
+
+/* ========== Inicio — dashboard en tarjetas ========== */
+body.prode-skin main.container.fadijuego-home-wide {
+  max-width: min(100vw - 1.25rem, 56rem);
+}
+
+@media (min-width: 768px) {
+  body.prode-skin main.container.fadijuego-home-wide {
+    max-width: min(100vw - 2rem, 58rem);
+  }
+}
+
+.fadijuego-home-hero .prode-title {
+  font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+}
+
+/* Hero Prode: foto fundida a la derecha (fondo), altura según contenido */
+body.prode-skin .fadijuego-home-hero--prode {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  background-color: #050a14;
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.prode-skin .fadijuego-home-hero--prode > picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+body.prode-skin .fadijuego-home-hero--prode .fadijuego-home-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  border: 0;
+  pointer-events: none;
+}
+
+body.prode-skin .fadijuego-home-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(5, 12, 24, 0.99) 0%,
+      rgba(5, 12, 24, 0.94) 18%,
+      rgba(5, 12, 24, 0.78) 32%,
+      rgba(5, 12, 24, 0.4) 48%,
+      rgba(5, 12, 24, 0.08) 62%,
+      transparent 76%
+    ),
+    radial-gradient(ellipse 90% 70% at 85% 45%, rgba(16, 185, 129, 0.12) 0%, transparent 55%);
+  background-size: cover, cover;
+  background-position: center center, center center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body.prode-skin .fadijuego-home-hero__inner {
+  --hero-pad-x: 1.15rem;
+  position: relative;
+  z-index: 2;
+  padding: 1.35rem var(--hero-pad-x) 1.45rem;
+  background: transparent;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-home-hero__inner {
+    --hero-pad-x: 1.65rem;
+    padding-top: 1.55rem;
+  }
+}
+
+body.prode-skin .fadijuego-home-hero__layout {
+  display: flex;
+  flex-direction: column;
+}
+
+body.prode-skin .fadijuego-home-hero__text {
+  min-width: 0;
+  max-width: min(100%, 30rem);
+}
+
+body.prode-skin .fadijuego-home-hero__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #f8fafc;
+}
+
+body.prode-skin .fadijuego-home-hero__title-accent {
+  color: #34d399;
+  text-shadow: 0 0 40px rgba(52, 211, 153, 0.35);
+}
+
+body.prode-skin .fadijuego-home-hero__subtitle {
+  margin: 0 0 1rem;
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.88);
+  line-height: 1.35;
+}
+
+body.prode-skin .fadijuego-home-hero__countdown-caption {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(203, 213, 225, 0.92);
+  max-width: 36rem;
+}
+
+body.prode-skin .fadijuego-home-hero__countdown-caption strong {
+  color: #5eead4;
+  font-weight: 800;
+}
+
+body.prode-skin .fadijuego-home-hero__countdown-caption--muted {
+  color: rgba(148, 163, 184, 0.95);
+}
+
+body.prode-skin .fadijuego-home-hero__countdown-done {
+  margin: 0 0 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(251, 191, 36, 0.95);
+  max-width: 36rem;
+}
+
+body.prode-skin .fadijuego-home-hero__countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.45rem 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 400px) {
+  body.prode-skin .fadijuego-home-hero__countdown {
+    gap: 0.4rem 0.4rem;
+  }
+}
+
+body.prode-skin .fadijuego-home-hero__countdown--done .fadijuego-home-hero__cd-num {
+  opacity: 0.55;
+}
+
+body.prode-skin .fadijuego-home-hero__cd-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 3.65rem;
+  max-width: 5.5rem;
+  padding: 0.45rem 0.45rem 0.4rem;
+  border-radius: 0.65rem;
+  background: rgba(2, 6, 14, 0.72);
+  border: 1px solid rgba(71, 85, 105, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 14px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+body.prode-skin .fadijuego-home-hero__cd-block--dias {
+  min-width: 3.5rem;
+}
+
+body.prode-skin .fadijuego-home-hero__cd-num--dias {
+  font-size: clamp(1.2rem, 3.5vw, 1.65rem);
+}
+
+body.prode-skin .fadijuego-home-hero__cd-num {
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #ecfdf5;
+  letter-spacing: -0.02em;
+}
+
+body.prode-skin .fadijuego-home-hero__cd-label {
+  margin-top: 0.35rem;
+  font-size: 0.52rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+body.prode-skin .fadijuego-home-hero__cta-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 0.75rem;
+  min-height: 2.55rem;
+}
+
+body.prode-skin .fadijuego-home-hero__cta-spacer {
+  display: block;
+  flex: 0 0 auto;
+  width: 1px;
+  min-height: 2.55rem;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.prode-skin .fadijuego-home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0.65rem;
+  border: none;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+body.prode-skin .fadijuego-home-hero__cta--pendiente {
+  color: #431407 !important;
+  background: linear-gradient(180deg, #fb923c 0%, #f97316 45%, #ea580c 100%) !important;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.28) inset,
+    0 6px 20px rgba(234, 88, 12, 0.38);
+}
+
+body.prode-skin .fadijuego-home-hero__cta--pendiente:hover {
+  color: #431407 !important;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+body.prode-skin .fadijuego-home-hero__cta-arrow {
+  font-size: 1.1em;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* Hero Prode: celular — ancho de pantalla (full-bleed), mismo layout que escritorio */
+@media (max-width: 575.98px) {
+  body.prode-skin main.container .fadijuego-home-hero.fadijuego-home-hero--prode {
+    width: calc(
+      100% +
+      max(0.75rem, env(safe-area-inset-left, 0px)) +
+      max(0.75rem, env(safe-area-inset-right, 0px))
+    );
+    max-width: none;
+    margin-left: calc(-1 * max(0.75rem, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(0.75rem, env(safe-area-inset-right, 0px)));
+    border-radius: 0;
+  }
+
+  body.prode-skin .fadijuego-home-hero__inner {
+    --hero-pad-x: max(0.85rem, env(safe-area-inset-left, 0px));
+    padding: 1.35rem max(0.85rem, env(safe-area-inset-right, 0px)) 1.45rem var(--hero-pad-x);
+  }
+
+  body.prode-skin .fadijuego-home-hero__text {
+    max-width: 100%;
+  }
+
+  /* Una fila como en PC: cuatro bloques repartiendo el ancho */
+  body.prode-skin .fadijuego-home-hero__countdown {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    width: 100%;
+    max-width: none;
+  }
+
+  body.prode-skin .fadijuego-home-hero__cd-block,
+  body.prode-skin .fadijuego-home-hero__cd-block--dias {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    padding: 0.4rem 0.2rem 0.35rem;
+  }
+
+  body.prode-skin .fadijuego-home-hero__cd-num {
+    font-size: clamp(0.92rem, 4.2vw, 1.85rem);
+  }
+
+  body.prode-skin .fadijuego-home-hero__cd-num--dias {
+    font-size: clamp(0.88rem, 3.9vw, 1.65rem);
+  }
+
+  body.prode-skin .fadijuego-home-hero__cd-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Posiciones fecha | torneo: 50% + 50% también en celular */
+@media (max-width: 767.98px) {
+  .fadijuego-dash-pos-row .fadijuego-dash-card__toggle {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.35rem;
+    padding: 0.55rem 0.45rem 0.55rem 0.45rem;
+    align-items: flex-start;
+  }
+
+  /* Primera fila: insignia + títulos + chevron; segunda fila: bloque líder a ancho completo */
+  .fadijuego-dash-pos-row .fadijuego-dash-card__badge {
+    order: 1;
+    width: 1.35rem;
+    height: 1.35rem;
+    font-size: 0.52rem;
+    margin-top: 0.05rem;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__head {
+    order: 2;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__chev {
+    order: 3;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__fecha-lider-hero,
+  .fadijuego-dash-pos-row .fadijuego-dash-card__torneo-lider-hero {
+    order: 4;
+    flex-basis: 100%;
+    width: 100%;
+    max-width: none;
+    margin-top: 0.15rem;
+    align-self: stretch;
+    column-gap: 0.35rem;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__fecha-lider-copa,
+  .fadijuego-dash-pos-row .fadijuego-dash-card__torneo-lider-medalla {
+    padding: 0.12rem 0.16rem;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__title {
+    font-size: 0.78rem;
+    line-height: 1.22;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__subtitle {
+    font-size: 0.63rem;
+    line-height: 1.3;
+    word-break: break-word;
+    color: rgba(248, 250, 252, 0.82);
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__fecha-lider-puesto,
+  .fadijuego-dash-pos-row .fadijuego-dash-card__torneo-lider-puesto {
+    font-size: 0.6rem;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__fecha-lider-nombre,
+  .fadijuego-dash-pos-row .fadijuego-dash-card__torneo-lider-nombre {
+    font-size: 0.74rem;
+    line-height: 1.25;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .fadijuego-dash-pos-row .fadijuego-dash-card__body {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .fadijuego-dash-pos-row .table.fadijuego-dash-table {
+    font-size: 0.68rem;
+  }
+
+  .fadijuego-dash-pos-row .table.fadijuego-dash-table th,
+  .fadijuego-dash-pos-row .table.fadijuego-dash-table td {
+    padding: 0.32rem 0.24rem;
+  }
+
+  .fadijuego-dash-pos-row .btn-sm {
+    font-size: 0.66rem;
+    padding: 0.28rem 0.42rem;
+  }
+}
+
+/* Invitado: Ingresar | Registrarse | Recuperar — tres columnas, misma altura */
+.fadijuego-dash-auth-cta-row > .col {
+  min-width: 0;
+}
+.fadijuego-dash-auth-cta-row .fadijuego-dash-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.fadijuego-dash-auth-cta-row .fadijuego-dash-auth-cta {
+  flex: 1 1 auto;
+  min-height: 100%;
+}
+.fadijuego-dash-auth-cta-row .fadijuego-dash-card__head {
+  min-width: 0;
+}
+@media (max-width: 575.98px) {
+  .fadijuego-dash-auth-cta-row .fadijuego-dash-card__toggle {
+    padding: 0.5rem 0.4rem 0.5rem 0.35rem;
+    gap: 0.35rem;
+  }
+  .fadijuego-dash-auth-cta-row .fadijuego-dash-card__badge {
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: 0.52rem;
+    flex-shrink: 0;
+  }
+  .fadijuego-dash-auth-cta-row .fadijuego-dash-card__title {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+  .fadijuego-dash-auth-cta-row .fadijuego-dash-card__subtitle {
+    font-size: 0.58rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .fadijuego-dash-auth-cta-row .fadijuego-dash-card__nav-arrow {
+    font-size: 0.85rem;
+    align-self: center;
+  }
+}
+
+.fadijuego-dash-card {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.35);
+}
+
+.fadijuego-dash-card__toggle {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 1rem 1rem 1rem 0.85rem;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fadijuego-dash-card__toggle:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+a.fadijuego-dash-card__toggle--nav {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.fadijuego-dash-card__toggle--nav:hover {
+  color: inherit;
+}
+
+.fadijuego-dash-card__nav-arrow {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(248, 250, 252, 0.45);
+}
+
+.fadijuego-dash-card__badge {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+  border-radius: 0.5rem;
+  font-size: 0.65rem;
+  background: rgba(45, 212, 191, 0.18);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #5eead4;
+}
+
+.fadijuego-dash-card__badge--accent {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fcd34d;
+}
+
+.fadijuego-dash-card__head {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.fadijuego-dash-card__title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.fadijuego-dash-card__title-fecha {
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.85);
+}
+
+.fadijuego-dash-card__subtitle {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.fadijuego-dash-card__subhint {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.fadijuego-dash-card__subhint--warn {
+  color: #fcd34d !important;
+}
+
+.fadijuego-dash-card__subhint--ok {
+  color: #86efac !important;
+  font-weight: 600;
+}
+
+.fadijuego-dash-card__link-prode {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #5eead4 !important;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.45);
+}
+
+.fadijuego-dash-card__link-prode:hover {
+  color: #ccfbf1 !important;
+  border-bottom-color: rgba(204, 251, 241, 0.65);
+}
+
+body.prode-skin main .fadijuego-dash-alert-prode {
+  background: rgba(251, 191, 36, 0.16) !important;
+  color: #fef9c3 !important;
+  border-radius: 0.55rem !important;
+}
+
+body.prode-skin main .fadijuego-dash-alert-prode .alert-link {
+  color: #ffffff !important;
+}
+
+/* Mi pronóstico sin cargar: barra naranja; el enlace va fuera del <button> (HTML válido y navegación real). */
+.fadijuego-dash-card__mio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100%;
+}
+
+.fadijuego-dash-card__mio-header .fadijuego-dash-card__toggle {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.fadijuego-dash-card__mio-aux {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 0.65rem 0.85rem 0.65rem 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #5eead4 !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(94, 234, 212, 0.55);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.fadijuego-dash-card__mio-aux--cargala {
+  text-align: center;
+  white-space: normal;
+  text-underline-offset: 4px;
+}
+
+.fadijuego-dash-card__mio-aux__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.02em;
+  line-height: 1.05;
+}
+
+.fadijuego-dash-card__mio-aux__l1,
+.fadijuego-dash-card__mio-aux__l2 {
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fadijuego-dash-card__mio-aux__l1 {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.fadijuego-dash-card__mio-aux__l2 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+.fadijuego-dash-card__mio-aux:hover {
+  color: #ccfbf1 !important;
+  text-decoration-color: rgba(204, 251, 241, 0.75);
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__mio-aux {
+  color: #fff !important;
+  text-decoration-color: rgba(255, 255, 255, 0.75);
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__mio-aux:hover {
+  color: #ffedd5 !important;
+  text-decoration-color: rgba(255, 237, 213, 0.85);
+}
+
+@media (max-width: 575.98px) {
+  .fadijuego-dash-card__mio-aux {
+    flex-basis: 100%;
+    padding: 0 1rem 0.65rem 3.5rem;
+    align-self: stretch;
+    white-space: normal;
+  }
+}
+
+.fadijuego-dash-card__mio-header--warn {
+  background: linear-gradient(145deg, #ea580c 0%, #f97316 42%, #c2410c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.fadijuego-dash-card__mio-header--warn:hover {
+  background: linear-gradient(145deg, #f97316 0%, #fb923c 45%, #ea580c 100%);
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__toggle {
+  background: transparent;
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__badge {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__title,
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__title-fecha {
+  color: #fffefd !important;
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__subtitle,
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__subhint {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__subhint--warn {
+  color: #fffbeb !important;
+}
+
+.fadijuego-dash-card__mio-header--warn .fadijuego-dash-card__chev {
+  border-right-color: rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(255, 255, 255, 0.78);
+}
+
+.fadijuego-dash-card__chev {
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: 0.45rem;
+  border-right: 2px solid rgba(248, 250, 252, 0.45);
+  border-bottom: 2px solid rgba(248, 250, 252, 0.45);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.fadijuego-dash-card__toggle:not(.collapsed) .fadijuego-dash-card__chev {
+  transform: rotate(225deg);
+  margin-top: 0.55rem;
+}
+
+.fadijuego-dash-card__body {
+  padding: 0 1rem 1rem 3.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 575.98px) {
+  .fadijuego-dash-card__body {
+    padding-left: 1rem;
+    padding-top: 0.75rem;
+  }
+}
+
+.fadijuego-dash-mini-list li {
+  color: rgba(248, 250, 252, 0.92);
+}
+
+/* Boleta Prode embebida en tarjeta del inicio (compacta, cruces chicas, tono índice) */
+.fadijuego-dash-card__body--boleta {
+  padding-left: 1rem;
+  padding-right: 0.65rem;
+}
+
+@media (min-width: 576px) {
+  .fadijuego-dash-card__body--boleta {
+    padding-right: 1rem;
+  }
+}
+
+/* Boletas otros usuarios: usuario + LA GANADORA en dos columnas en PC */
+body.prode-skin .prode-boleta-dual .prode-boleta-dual__row > [class*='col-'] {
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  body.prode-skin .prode-boleta-dual.prode-boleta-wrap {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+
+  body.prode-skin .prode-boleta-dual .prode-boleta-table {
+    font-size: 0.62rem;
+  }
+
+  body.prode-skin .prode-boleta-dual .prode-boleta-head__title {
+    font-size: 0.72rem;
+  }
+
+  body.prode-skin .prode-boleta-dual .prode-board--oficial .prode-boleta-head__title {
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+
+  body.prode-skin .prode-boleta-dual .prode-th-chip,
+  body.prode-skin .prode-boleta-dual .prode-th-label {
+    font-size: 0.58rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed.prode-boleta-wrap {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.85rem;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  padding: 0.4rem 0.45rem;
+  color: inherit;
+}
+
+body.prode-skin .fadijuego-dash-dual-points-head__title {
+  letter-spacing: 0.06em;
+}
+
+/* Dashboard inferior: toggles 50/50; paneles a ancho completo debajo; tablas apiladas en móvil */
+.fadijuego-dash-dual-bottom__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.fadijuego-dash-dual-bottom__grid > * {
+  min-width: 0;
+}
+
+.fadijuego-dash-dual__hist-btn,
+.fadijuego-dash-dual__uj-btn,
+.fadijuego-dash-dual__otros,
+.fadijuego-dash-dual__cuenta {
+  flex: 1 1 calc(50% - 0.375rem);
+}
+
+.fadijuego-dash-dual__hist-panel,
+.fadijuego-dash-dual__uj-panel {
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-pronostico-boletas-dual.row > [class*='col-'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed.prode-boleta-wrap {
+    padding: 0.45rem 0.5rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-board {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-board--oficial {
+  /* Misma caja que .prode-board: sin marco dorado (la diferencia queda en celdas .prode-boleta-table--oficial) */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Dos boletas en PC: grid alineada arriba + misma altura de cabecera (evita que “Tu boleta” quede más abajo) */
+@media (min-width: 992px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-pronostico-boletas-dual.row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+  }
+
+  body.prode-skin .fadijuego-dash-prode-embed .prode-pronostico-boletas-dual.row > [class*='col-'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    min-width: 0;
+    width: 100% !important;
+    max-width: none !important;
+    margin-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.prode-skin .fadijuego-dash-prode-embed .prode-pronostico-boletas-dual .prode-board {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  body.prode-skin .fadijuego-dash-prode-embed .prode-pronostico-boletas-dual .prode-board > .prode-table-responsive {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  body.prode-skin .fadijuego-dash-prode-embed .prode-pronostico-boletas-dual .prode-boleta-head {
+    flex-shrink: 0;
+    min-height: 5.1rem;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-oficial-pendiente {
+  border-top-color: rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.5);
+  color: rgba(226, 232, 240, 0.85);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-head {
+  padding: 0.32rem 0.55rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-head__title {
+  font-size: 0.78rem;
+  color: #ffffff;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-head__ronda {
+  font-size: 0.78rem;
+  color: #ffffff;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-head__ronda {
+    font-size: 0.88rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-head__pendiente {
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table {
+  --prode-border: rgba(255, 255, 255, 0.09);
+  font-size: 0.6rem;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table {
+    font-size: 0.63rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table tbody tr {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.42);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table thead th {
+  padding: 0.26rem 0.16rem;
+  font-size: 0.52rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-th-label {
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-th-chip {
+  min-width: 1.12rem;
+  height: 1.12rem;
+  font-size: 0.5rem;
+  border-radius: 0.26rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-th-ico {
+  width: 1.05rem;
+  height: 1.05rem;
+  font-size: 0.48rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-th-num {
+  width: 1.35rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-th-pick {
+  width: 1.58rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-col-picks {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.14) 0%, rgba(13, 148, 136, 0.07) 100%);
+}
+
+/* Tu boleta comparada: quita el “verde general” de la columna L/E/V. */
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table--comparar .prode-col-picks {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-td-num {
+  font-size: 0.54rem;
+  padding: 0.14rem 0.06rem;
+  width: 1.35rem;
+  color: #f8fafc !important;
+  font-weight: 700;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-td-club {
+  padding: 0.16rem 0.18rem;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-td-club {
+    padding: 0.18rem 0.28rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-club {
+  gap: 0.22rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-club__nombre {
+  font-size: 0.58rem;
+  line-height: 1.15;
+  color: #f8fafc !important;
+  font-weight: 600;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-club__nombre {
+    font-size: 0.6rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-club__escudo,
+body.prode-skin .fadijuego-dash-prode-embed .prode-club__placeholder {
+  width: 17px;
+  height: 17px;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-club__placeholder {
+  font-size: 0.48rem;
+  color: #f1f5f9 !important;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-td-pick {
+  padding: 0.1rem 0.05rem;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-x-slot {
+  min-width: 1.28rem;
+  min-height: 1.28rem;
+  border-radius: 0.26rem;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-x-slot {
+    min-width: 1.34rem;
+    min-height: 1.34rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-acierto {
+  border-color: rgba(74, 222, 128, 0.98) !important;
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.55) 0%, rgba(22, 101, 52, 0.52) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 5px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-acierto .prode-x-mark {
+  color: #ecfdf5 !important;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-fallo {
+  border-color: rgba(248, 113, 113, 0.98) !important;
+  background: linear-gradient(145deg, rgba(252, 165, 165, 0.62) 0%, rgba(185, 28, 28, 0.58) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 5px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-x-slot--readonly.prode-x-slot--on.prode-x-slot--pick-fallo .prode-x-mark {
+  color: #fff1f2 !important;
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-x-mark {
+  font-size: 0.68rem;
+}
+
+@media (min-width: 576px) {
+  body.prode-skin .fadijuego-dash-prode-embed .prode-x-mark {
+    font-size: 0.74rem;
+  }
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table tbody tr:hover {
+  background: rgba(45, 212, 191, 0.14);
+}
+
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table tbody tr:hover .prode-club__nombre,
+body.prode-skin .fadijuego-dash-prode-embed .prode-boleta-table tbody tr:hover .prode-td-num {
+  color: #ffffff !important;
+}
+
+.fadijuego-dash-table {
+  --bs-table-bg: rgba(15, 23, 42, 0.65);
+  font-size: 0.78rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.fadijuego-dash-table thead th {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.fadijuego-dash-table tbody td {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.fadijuego-dash-table__lead td {
+  background: rgba(45, 212, 191, 0.12);
+  font-weight: 600;
+}
+
+/* Título ficha “Posiciones de la fecha”: copa (2 renglones) + 1° / nombre a la derecha del bloque título */
+.fadijuego-dash-card__fecha-lider-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.42rem;
+  row-gap: 0.04rem;
+  flex-shrink: 0;
+  max-width: min(72%, 16.5rem);
+  text-align: left;
+  margin-top: 0.06rem;
+}
+
+.fadijuego-dash-card__fecha-lider-copa {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  justify-self: center;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding: 0.18rem 0.24rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.14) 0%, rgba(120, 53, 15, 0.22) 38%, rgba(15, 23, 42, 0.62) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(45, 212, 191, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.28),
+    0 3px 14px rgba(245, 158, 11, 0.1);
+}
+
+.fadijuego-dash-card__fecha-lider-copa-svg {
+  display: block;
+  width: clamp(1.75rem, 7vmin, 2.4rem);
+  height: clamp(1.75rem, 7vmin, 2.4rem);
+  flex-shrink: 0;
+}
+
+.fadijuego-dash-card__fecha-lider-puesto {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: rgba(148, 163, 184, 0.95);
+  letter-spacing: 0.02em;
+}
+
+.fadijuego-dash-card__fecha-lider-nombre {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+  .fadijuego-dash-card__fecha-lider-hero {
+    max-width: min(76%, 18rem);
+    column-gap: 0.48rem;
+  }
+
+  .fadijuego-dash-card__fecha-lider-copa-svg {
+    width: clamp(1.85rem, 4.5vmin, 2.5rem);
+    height: clamp(1.85rem, 4.5vmin, 2.5rem);
+  }
+
+  .fadijuego-dash-card__fecha-lider-nombre {
+    font-size: 0.78rem;
+  }
+}
+
+/* Título ficha “Posiciones del torneo”: medalla + 1° / nombre (misma grilla que la fecha) */
+.fadijuego-dash-card__torneo-lider-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.42rem;
+  row-gap: 0.04rem;
+  flex-shrink: 0;
+  max-width: min(72%, 16.5rem);
+  text-align: left;
+  margin-top: 0.06rem;
+}
+
+.fadijuego-dash-card__torneo-lider-medalla {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  justify-self: center;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding: 0.18rem 0.24rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(145deg, rgba(192, 132, 252, 0.14) 0%, rgba(91, 33, 182, 0.2) 38%, rgba(15, 23, 42, 0.62) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.28),
+    0 3px 14px rgba(124, 58, 237, 0.12);
+}
+
+.fadijuego-dash-card__torneo-lider-medalla-svg {
+  display: block;
+  width: clamp(1.75rem, 7vmin, 2.4rem);
+  height: clamp(1.75rem, 7vmin, 2.4rem);
+  flex-shrink: 0;
+}
+
+.fadijuego-dash-card__torneo-lider-puesto {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: rgba(148, 163, 184, 0.95);
+  letter-spacing: 0.02em;
+}
+
+.fadijuego-dash-card__torneo-lider-nombre {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+  .fadijuego-dash-card__torneo-lider-hero {
+    max-width: min(76%, 18rem);
+    column-gap: 0.48rem;
+  }
+
+  .fadijuego-dash-card__torneo-lider-medalla-svg {
+    width: clamp(1.85rem, 4.5vmin, 2.5rem);
+    height: clamp(1.85rem, 4.5vmin, 2.5rem);
+  }
+
+  .fadijuego-dash-card__torneo-lider-nombre {
+    font-size: 0.78rem;
+  }
+}
+
+/* ========== Ranking Prode — página y tabla ========== */
+body.prode-skin main .prode-rank-page {
+  padding-bottom: 0.25rem;
+}
+
+body.prode-skin main .prode-rank-page__hero {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  /* Alto compacto: el “cuadro” del título no crece; la foto se reparte más ancho abajo */
+  min-height: clamp(5.1rem, 15vw, 6.85rem);
+  margin-bottom: 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  box-shadow:
+    0 4px 28px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.prode-skin main .prode-rank-page__hero-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.85rem 0.65rem 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(155deg, rgba(15, 23, 42, 0.98) 0%, rgba(15, 118, 110, 0.14) 52%, rgba(30, 41, 59, 0.92) 100%);
+}
+
+body.prode-skin main .prode-rank-page__hero-photo {
+  /* Más ancha que antes, mismo alto del hero: la imagen (cover) “estira” el encuadre horizontal */
+  flex: 0 0 clamp(6.1rem, 46vw, 13.25rem);
+  position: relative;
+  align-self: stretch;
+  background: #050a14;
+}
+
+body.prode-skin main .prode-rank-page__hero-photo picture {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+body.prode-skin main .prode-rank-page__hero-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Un poco más centrada al ganar ancho de franja */
+  object-position: 65% 30%;
+  display: block;
+}
+
+/* Degradado entre texto y foto (misma idea que el hero del inicio, más compacto) */
+body.prode-skin main .prode-rank-page__hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(15, 23, 42, 0.97) 0%,
+    rgba(15, 23, 42, 0.55) 35%,
+    rgba(15, 23, 42, 0.12) 58%,
+    transparent 78%
+  );
+}
+
+body.prode-skin main .prode-rank-page__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(94, 234, 212, 0.88);
+}
+
+body.prode-skin main .prode-rank-page__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.2rem, 4.2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+body.prode-skin main .prode-rank-page__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: rgba(226, 232, 240, 0.92) !important;
+  font-size: 0.84rem !important;
+  line-height: 1.45;
+}
+
+body.prode-skin main .prode-rank-page__torneo-chip {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ecfeff !important;
+  background: rgba(45, 212, 191, 0.18);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  max-width: 100%;
+  word-break: break-word;
+}
+
+body.prode-skin main .prode-rank-ventana-alert {
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #e0f2fe !important;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+body.prode-skin main .prode-rank-segmented {
+  display: flex;
+  padding: 0.22rem;
+  gap: 0.22rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.prode-skin main .prode-rank-section-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+body.prode-skin main .prode-rank-ronda-shell {
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.45rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.prode-skin main .prode-rank-ronda-toolbar {
+  max-width: min(100%, 26rem);
+}
+
+body.prode-skin main .prode-rank-ronda-label {
+  color: rgba(248, 250, 252, 0.8) !important;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.prode-skin main .prode-rank-ronda-select {
+  max-width: min(100%, 18rem);
+  border-radius: 0.55rem;
+  border-color: rgba(148, 163, 184, 0.35);
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  font-size: 0.8rem;
+}
+
+body.prode-skin main .prode-rank-ronda-select:focus {
+  border-color: rgba(45, 212, 191, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(45, 212, 191, 0.2);
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main .prode-rank-ronda-select {
+    max-width: 100%;
+    width: 100%;
+    min-height: 2.6rem;
+    font-size: 0.85rem;
+  }
+
+  body.prode-skin main .prode-rank-ronda-shell {
+    padding: 0.65rem 0.5rem;
+  }
+
+  body.prode-skin main .prode-rank-page__hero {
+    min-height: clamp(4.85rem, 14vw, 6.85rem);
+  }
+
+  body.prode-skin main .prode-rank-page__hero-content {
+    padding: 0.75rem 0.5rem 0.85rem 0.75rem;
+  }
+
+  body.prode-skin main .prode-rank-page__hero-photo {
+    flex-basis: clamp(5.65rem, 50vw, 12.5rem);
+  }
+
+  body.prode-skin main .fadijuego-historial-arrow {
+    width: 2.05rem;
+    height: 2.05rem;
+    font-size: 1.15rem;
+  }
+}
+
+body.prode-skin main .prode-rank-empty {
+  text-align: center;
+  padding: 0.85rem 0.65rem;
+  font-size: 0.78rem;
+  color: #64748b !important;
+}
+
+body.prode-skin main .prode-rank-empty--box {
+  border-radius: 0.85rem;
+  padding: 1.1rem;
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px dashed rgba(100, 116, 139, 0.45);
+  color: #475569 !important;
+}
+
+body.prode-skin main .prode-rank-table__empty-row td {
+  padding: 0 !important;
+  border: none !important;
+}
+
+body.prode-skin main .prode-rank-footnote {
+  color: #6c757d !important;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Chips # — mismo espíritu que .tabla-mini del index FADI (sin degradés) */
+body.prode-skin main .prode-rank-table-wrap .prode-rank-pos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  padding: 0.06rem 0.22rem;
+  border-radius: 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #212529;
+  background: #e9ecef;
+  border: 1px solid #dee2e6;
+}
+
+body.prode-skin main .prode-rank-pos--m1 {
+  color: #856404 !important;
+  background: #ffecb5 !important;
+  border-color: #ffc107;
+}
+
+body.prode-skin main .prode-rank-pos--m2 {
+  color: #495057 !important;
+  background: #dee2e6 !important;
+  border-color: #adb5bd;
+}
+
+body.prode-skin main .prode-rank-pos--m3 {
+  color: #721c24 !important;
+  background: #f5c6cb !important;
+  border-color: #dc3545;
+}
+
+body.prode-skin main .prode-rank-table-wrap .prode-rank-btn-boleta {
+  --bs-btn-padding-y: 0.2rem;
+  --bs-btn-padding-x: 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+  color: #1e3a5f !important;
+  background: #fff;
+  border: 1px solid #1e3a5f;
+}
+
+body.prode-skin main .prode-rank-table-wrap .prode-rank-btn-boleta:hover {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #fff !important;
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main .prode-rank-table-wrap .prode-rank-btn-boleta {
+    min-height: 2rem;
+    padding: 0.28rem 0.45rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* Contenedor tipo card del sitio: borde Bootstrap, fondo blanco */
+body.prode-skin main .prode-rank-table-wrap {
+  max-width: min(100%, 24rem);
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 0.35rem;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Tipografía y celdas al estilo .tabla-mini / .resultado-sinoptico (index.php raíz) */
+body.prode-skin main .prode-rank-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #212529;
+  --bs-table-striped-color: #212529;
+  --bs-table-hover-color: #212529;
+  --bs-table-hover-bg: rgba(30, 58, 95, 0.06);
+  color: #212529;
+  font-size: 0.7rem;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+body.prode-skin main .prode-rank-table > :not(caption) > * > * {
+  padding: 0.2rem 0.35rem;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+body.prode-skin main .prode-rank-table > thead > tr > th:first-child,
+body.prode-skin main .prode-rank-table > tbody > tr > td:first-child {
+  padding-left: 0.45rem;
+}
+
+body.prode-skin main .prode-rank-table > thead > tr > th:last-child,
+body.prode-skin main .prode-rank-table > tbody > tr > td:last-child {
+  padding-right: 0.45rem;
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main .prode-rank-table-wrap {
+    max-width: 100%;
+    border-radius: 0.3rem;
+  }
+
+  body.prode-skin main .prode-rank-table > :not(caption) > * > * {
+    padding: 0.2rem 0.3rem;
+  }
+
+  body.prode-skin main .prode-rank-table {
+    font-size: 0.68rem;
+  }
+
+  body.prode-skin main .prode-rank-table > thead > tr > th:first-child,
+  body.prode-skin main .prode-rank-table > tbody > tr > td:first-child {
+    padding-left: 0.35rem;
+  }
+
+  body.prode-skin main .prode-rank-table > thead > tr > th:last-child,
+  body.prode-skin main .prode-rank-table > tbody > tr > td:last-child {
+    padding-right: 0.35rem;
+  }
+}
+
+body.prode-skin main .prode-rank-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: #fff !important;
+  background: #1e3a5f !important;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main .prode-rank-table thead th {
+    font-size: 0.6rem;
+  }
+}
+
+body.prode-skin main .prode-rank-table .prode-rank-th-sub {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 600;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+body.prode-skin main .prode-rank-table tbody td {
+  color: #212529;
+}
+
+body.prode-skin main .prode-rank-table tbody td.prode-rank-td-pts {
+  background-color: #e9ecef !important;
+  font-weight: 600;
+}
+
+body.prode-skin main .prode-rank-table tbody td strong {
+  color: #212529 !important;
+  font-weight: 700;
+}
+
+body.prode-skin main .prode-rank-table .prode-rank-cell-sub {
+  color: #6c757d !important;
+  font-size: 0.62rem;
+}
+
+body.prode-skin main .prode-rank-table tbody td.prode-rank-user {
+  font-weight: 600;
+  color: #212529;
+  word-break: break-word;
+}
+
+body.prode-skin main .prode-rank-table-wrap .prode-rank-pts {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #212529 !important;
+  font-size: 1em;
+}
+
+body.prode-skin main .prode-rank-table.table-hover > tbody > tr:hover > * {
+  color: #212529 !important;
+}
+
+body.prode-skin main .prode-rank-table.table-striped > tbody > tr:nth-of-type(odd):not(.prode-rank-table__row--top1):not(.prode-rank-table__row--top2):not(.prode-rank-table__row--top3) > * {
+  --bs-table-accent-bg: #fff;
+  color: #212529 !important;
+}
+
+body.prode-skin main .prode-rank-table.table-striped > tbody > tr:nth-of-type(even):not(.prode-rank-table__row--top1):not(.prode-rank-table__row--top2):not(.prode-rank-table__row--top3) > * {
+  --bs-table-accent-bg: #f8f9fa;
+  color: #212529 !important;
+}
+
+/* Podio: mismos fondos que .tabla-mini .pos-1 / .pos-2 / .pos-3 */
+body.prode-skin main .prode-rank-table tbody tr.prode-rank-table__row--top1 > td {
+  background-color: #fff3cd !important;
+}
+
+body.prode-skin main .prode-rank-table tbody tr.prode-rank-table__row--top2 > td {
+  background-color: #e9ecef !important;
+}
+
+body.prode-skin main .prode-rank-table tbody tr.prode-rank-table__row--top3 > td {
+  background-color: #f8d7da !important;
+}
+
+body.prode-skin main .prode-rank-table.table-hover > tbody > tr.prode-rank-table__row--top1:hover > td {
+  background-color: #fff3cd !important;
+}
+
+body.prode-skin main .prode-rank-table.table-hover > tbody > tr.prode-rank-table__row--top2:hover > td {
+  background-color: #e9ecef !important;
+}
+
+body.prode-skin main .prode-rank-table.table-hover > tbody > tr.prode-rank-table__row--top3:hover > td {
+  background-color: #f8d7da !important;
+}
+
+body.prode-skin main .prode-rank-table tbody tr:last-child > td {
+  border-bottom: none;
+}
+
+body.prode-skin main .prode-rank-table tbody tr.prode-rank-table__empty-row:hover > * {
+  --bs-table-hover-bg: transparent;
+  background-color: transparent !important;
+}
+
+body.prode-skin main .prode-rank-footer {
+  display: flex;
+  justify-content: center;
+}
+
+body.prode-skin main .prode-rank-back-btn {
+  border-radius: 999px;
+  padding: 0.42rem 1.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f8fafc !important;
+  background: linear-gradient(92deg, rgba(15, 118, 110, 0.95) 0%, rgba(17, 94, 89, 0.92) 45%, rgba(21, 78, 99, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
+}
+
+body.prode-skin main .prode-rank-back-btn:hover {
+  color: #fff !important;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+body.prode-skin main .prode-rank-back-btn:focus-visible {
+  outline: 2px solid rgba(94, 234, 212, 0.65);
+  outline-offset: 2px;
+}
+
+body.prode-skin main .prode-rank-segmented .prode-rank-view-btn {
+  flex: 1 1 0;
+  text-align: center;
+  border-radius: 999px;
+  padding: 0.52rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(248, 250, 252, 0.88) !important;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    filter 0.15s ease,
+    transform 0.12s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+body.prode-skin main .prode-rank-segmented .prode-rank-view-btn:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.prode-skin main .prode-rank-segmented .prode-rank-view-btn--active {
+  color: #f8fafc !important;
+  background: linear-gradient(92deg, rgba(15, 118, 110, 0.95) 0%, rgba(17, 94, 89, 0.92) 45%, rgba(21, 78, 99, 0.95) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.prode-skin main .prode-rank-segmented .prode-rank-view-btn:focus-visible {
+  outline: 2px solid rgba(94, 234, 212, 0.65);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin main .prode-rank-segmented .prode-rank-view-btn {
+    padding: 0.58rem 0.5rem;
+    font-size: 0.8rem;
+    min-height: 2.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Boletas anteriores — flechas + mismo compacto que Mi pronóstico (índice) */
+body.prode-skin main #dash-historial {
+  scroll-margin-top: 1.25rem;
+}
+
+body.prode-skin main #dash-ultima-jugada {
+  scroll-margin-top: 1.25rem;
+}
+
+body.prode-skin main .fadijuego-historial-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: min(100%, 28rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.prode-skin main .fadijuego-historial-toolbar__center {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+body.prode-skin main .fadijuego-historial-arrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #f8fafc !important;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease,
+    border-color 0.15s ease;
+}
+
+body.prode-skin main .fadijuego-historial-arrow:hover {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: rgba(94, 234, 212, 0.38);
+  transform: scale(1.06);
+}
+
+body.prode-skin main .fadijuego-historial-arrow--disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+body.prode-skin main .fadijuego-historial-puntos {
+  color: rgba(248, 250, 252, 0.82);
+  text-align: center;
+}
+
+/* Misma caja que las tablas: ancho completo del embed centrado */
+body.prode-skin main .fadijuego-historial-boletas > .fadijuego-historial-puntos {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+/* Admin usuarios: contraste alto + buscador */
+body.prode-skin main .fadijuego-usuarios-admin,
+body.prode-skin main .fadijuego-usuarios-admin .table,
+body.prode-skin main .fadijuego-usuarios-admin .table td,
+body.prode-skin main .fadijuego-usuarios-admin .table th,
+body.prode-skin main .fadijuego-usuarios-admin .card-body {
+  color: #f8fafc !important;
+}
+
+body.prode-skin main .fadijuego-usuarios-admin .table {
+  --bs-table-color: #f8fafc;
+  --bs-table-striped-color: #f8fafc;
+  --bs-table-hover-color: #ffffff;
+}
+
+body.prode-skin main .fadijuego-usuarios-admin .table > :not(caption) > * > * {
+  color: #f8fafc !important;
+}
+
+body.prode-skin main .fadijuego-usuarios-admin .table td.small,
+body.prode-skin main .fadijuego-usuarios-admin .table .text-muted,
+body.prode-skin main .fadijuego-usuarios-admin .small.text-muted {
+  color: #cbd5e1 !important;
+}
+
+/* Admin armar fecha: select de partidos más compacto en celular */
+@media (max-width: 575.98px) {
+  body.prode-skin main .fadijuego-partido-pick.form-select {
+    font-size: 0.72rem;
+    padding-top: 0.32rem;
+    padding-bottom: 0.32rem;
+    padding-right: 1.8rem;
+    line-height: 1.25;
+  }
+}
+
+/* ========== Barra inferior tipo app ========== */
+.fadijuego-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 1040;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.35rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 15, 28, 0.98) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 -8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+}
+
+@media (min-width: 768px) {
+  .fadijuego-tabbar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(100%, 42rem);
+    border-radius: 0.65rem 0.65rem 0 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+.fadijuego-tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.4rem 0.15rem;
+  border-radius: 0.45rem;
+  text-decoration: none;
+  color: rgba(248, 250, 252, 0.55);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.fadijuego-tabbar__item:hover,
+.fadijuego-tabbar__item:focus-visible {
+  color: rgba(248, 250, 252, 0.92);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.fadijuego-tabbar__item--active {
+  color: #5eead4 !important;
+  background: rgba(94, 234, 212, 0.12);
+}
+
+.fadijuego-tabbar__ico {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.fadijuego-tabbar__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+body.fadijuego-has-tabbar {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.fadijuego-has-tabbar .fadijuego-site-footer--with-tabbar {
+  border-radius: 0;
+}
+
+/* Copa / medalla en “Posiciones fecha | torneo”: en móvil tamaño fijo legible (evita vmin grande) */
+body.prode-skin .fadijuego-dash-pos-row .fadijuego-dash-card__fecha-lider-copa-svg {
+  width: 1.38rem !important;
+  height: 1.38rem !important;
+}
+
+body.prode-skin .fadijuego-dash-pos-row .fadijuego-dash-card__torneo-lider-medalla-svg {
+  width: 1.38rem !important;
+  height: 1.38rem !important;
+}
+
+@media (min-width: 768px) {
+  body.prode-skin .fadijuego-dash-pos-row .fadijuego-dash-card__fecha-lider-copa-svg,
+  body.prode-skin .fadijuego-dash-pos-row .fadijuego-dash-card__torneo-lider-medalla-svg {
+    width: clamp(1.85rem, 4.5vmin, 2.65rem) !important;
+    height: clamp(1.85rem, 4.5vmin, 2.65rem) !important;
+  }
+}

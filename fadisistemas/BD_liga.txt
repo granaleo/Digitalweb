@@ -1,0 +1,314 @@
+================================================================================
+  BASE DE DATOS: liga_futbol_infantil
+  Listado de tablas, campos e índices
+  Generado a partir de database.sql y migraciones del proyecto
+================================================================================
+
+CHARSET: utf8mb4 COLLATE utf8mb4_unicode_ci
+ENGINE: InnoDB (todas las tablas)
+
+Base de datos: liga_futbol_infantil (utf8mb4, InnoDB).
+16 tablas documentadas en orden:
+usuarios – login y permisos
+torneos – torneos (con equipos_por_division y tipo_fixture_20)
+categorias – años de nacimiento
+clubes – clubes con datos de contacto
+personas – datos personales y foto
+fichajes_torneo – fichaje por torneo (persona + club + función)
+zonas_torneo – zonas del torneo
+equipos_torneo – club–zona por torneo
+jugadores_torneo – jugadores por torneo
+plantillas_fixture – plantillas por cantidad de equipos
+plantillas_fixture_detalle – partidos por fecha en la plantilla
+fechas_fixture – fechas/jornadas
+partidos – partidos y resultados
+posiciones – tabla de posiciones
+descuentos – descuentos de puntos
+ascensos_descensos – ascensos/descensos entre torneos
+Para cada tabla se indica: nombre, breve descripción, campos (nombre, tipo, NULL/NOT NULL, valor por defecto), 
+claves foráneas (referencias a otras tablas), UNIQUE e índices. Al final hay un resumen de las 16 tablas.
+
+--------------------------------------------------------------------------------
+1. usuarios
+--------------------------------------------------------------------------------
+  Autenticación y acceso al sistema.
+  Campos:
+    id                    INT AUTO_INCREMENT PRIMARY KEY
+    usuario               VARCHAR(50) NOT NULL UNIQUE
+    password              VARCHAR(255) NOT NULL
+    nombre_completo       VARCHAR(100) NOT NULL
+    nivel_acceso          ENUM('admin','manager','editor','viewer') NOT NULL DEFAULT 'viewer'
+    activo                TINYINT(1) DEFAULT 1
+    email                 VARCHAR(100) NULL
+    ultimo_acceso         DATETIME NULL
+    creado_en             TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    actualizado_en        TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  Índices: idx_usuario, idx_nivel_acceso, idx_activo
+
+--------------------------------------------------------------------------------
+2. torneos
+--------------------------------------------------------------------------------
+  Torneos de la liga (uno activo a la vez).
+  Campos:
+    id                    INT AUTO_INCREMENT PRIMARY KEY
+    nombre                VARCHAR(200) NOT NULL
+    año                   INT NOT NULL
+    fecha_inicio          DATE NULL
+    fecha_fin             DATE NULL
+    estado                ENUM('planificado','en_curso','finalizado','cancelado') DEFAULT 'planificado'
+    activo                TINYINT(1) DEFAULT 1
+    equipos_por_division  INT NOT NULL DEFAULT 18   -- 18 o 20 equipos por división
+    tipo_fixture_20       ENUM('completo','apertura','clausura') NULL  -- Solo 20 equipos: 38 fechas, 1-19 o 20-38
+    observaciones         TEXT NULL
+    created_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  Índices: idx_estado, idx_año, idx_activo
+
+--------------------------------------------------------------------------------
+3. categorias
+--------------------------------------------------------------------------------
+  Maestra de categorías por año de nacimiento (no cambia entre torneos).
+  Campos:
+    id                INT AUTO_INCREMENT PRIMARY KEY
+    año_nacimiento    INT NOT NULL UNIQUE
+    nombre            VARCHAR(50) NOT NULL
+    activa            TINYINT(1) DEFAULT 1
+    created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  Índices: idx_año
+
+--------------------------------------------------------------------------------
+4. clubes
+--------------------------------------------------------------------------------
+  Maestra de clubes que participan en la liga.
+  Campos:
+    id                    INT AUTO_INCREMENT PRIMARY KEY
+    nombre                VARCHAR(100) NOT NULL UNIQUE
+    direccion             VARCHAR(255) NULL
+    direccion_sede_juego  VARCHAR(255) NULL   -- Dirección donde juega
+    escudo                VARCHAR(255) NULL   -- Ruta del archivo escudo
+    telefono              VARCHAR(50) NULL
+    telefono_secundario   VARCHAR(50) NULL
+    email                 VARCHAR(100) NULL
+    sitio_web             VARCHAR(255) NULL
+    facebook              VARCHAR(255) NULL
+    instagram             VARCHAR(255) NULL
+    twitter               VARCHAR(255) NULL
+    youtube               VARCHAR(255) NULL
+    contacto_principal    VARCHAR(100) NULL
+    año_fundacion         INT NULL
+    observaciones         TEXT NULL
+    activo                TINYINT(1) DEFAULT 1
+    created_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  Índices: idx_nombre, idx_activo
+
+--------------------------------------------------------------------------------
+5. personas
+--------------------------------------------------------------------------------
+  Datos personales (se cargan una vez; se re-fichan por torneo en fichajes_torneo).
+  Campos:
+    id                INT AUTO_INCREMENT PRIMARY KEY
+    nombre            VARCHAR(100) NOT NULL
+    apellido          VARCHAR(100) NOT NULL
+    dni               VARCHAR(20) NULL
+    fecha_nacimiento   DATE NULL
+    email             VARCHAR(100) NULL
+    telefono          VARCHAR(50) NULL
+    direccion         VARCHAR(255) NULL
+    observaciones     TEXT NULL
+    foto              VARCHAR(255) NULL   -- Ruta ej. uploads/personas/123.jpg
+    activo            TINYINT(1) DEFAULT 1
+    created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  Índices: idx_apellido_nombre, idx_dni, idx_activo
+
+--------------------------------------------------------------------------------
+6. fichajes_torneo
+--------------------------------------------------------------------------------
+  Fichaje por torneo: persona + club + función (jugador, delegado, árbitro, etc.).
+  club_id NULL = árbitro. categoria_id y numero_camiseta solo para jugadores.
+  Campos:
+    id                INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id         INT NOT NULL  --> torneos(id) ON DELETE CASCADE
+    persona_id        INT NOT NULL  --> personas(id) ON DELETE RESTRICT
+    club_id           INT NULL       --> clubes(id) ON DELETE RESTRICT  (NULL = árbitro)
+    funcion           ENUM('jugador','delegado','representante','presidente','secretario','arbitro') NOT NULL
+    categoria_id      INT NULL       --> categorias(id)  (solo jugadores)
+    numero_camiseta   INT NULL       (solo jugadores, opcional)
+    observaciones     VARCHAR(255) NULL
+    activo            TINYINT(1) DEFAULT 1
+    created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  UNIQUE: (torneo_id, persona_id, funcion, club_id)  -- Permite mismo jugador en varios clubes
+  Índices: idx_torneo, idx_persona, idx_club, idx_funcion
+
+--------------------------------------------------------------------------------
+7. zonas_torneo
+--------------------------------------------------------------------------------
+  Zonas/divisiones por torneo (ej. A, B, C).
+  Campos:
+    id          INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id   INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    nombre      VARCHAR(1) NOT NULL   -- Letra de zona
+    activa      TINYINT(1) DEFAULT 1
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  UNIQUE: (torneo_id, nombre)
+  Índices: idx_torneo, idx_nombre
+
+--------------------------------------------------------------------------------
+8. equipos_torneo
+--------------------------------------------------------------------------------
+  Relación club–zona en un torneo (cada equipo = un club en una zona).
+  Campos:
+    id             INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id      INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    club_id        INT NOT NULL  --> clubes(id) ON DELETE RESTRICT
+    zona_id        INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    numero_equipo  INT NOT NULL
+    activo         TINYINT(1) DEFAULT 1
+    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  UNIQUE: (torneo_id, zona_id, numero_equipo)
+  Índices: idx_torneo, idx_zona, idx_club
+
+--------------------------------------------------------------------------------
+9. jugadores_torneo
+--------------------------------------------------------------------------------
+  Jugadores por torneo (nombre/apellido/número por club y categoría).
+  Campos:
+    id             INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id      INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    club_id        INT NOT NULL  --> clubes(id) ON DELETE RESTRICT
+    categoria_id   INT NOT NULL  --> categorias(id) ON DELETE RESTRICT
+    nombre         VARCHAR(100) NOT NULL
+    apellido       VARCHAR(100) NOT NULL
+    numero_camiseta INT NULL
+    activo         TINYINT(1) DEFAULT 1
+    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  Índices: idx_torneo, idx_club, idx_categoria
+
+--------------------------------------------------------------------------------
+10. plantillas_fixture
+--------------------------------------------------------------------------------
+  Plantillas de fixture por cantidad de equipos (18 o 20) para generar partidos.
+  Campos:
+    id                 INT AUTO_INCREMENT PRIMARY KEY
+    nombre             VARCHAR(100) NOT NULL
+    cantidad_equipos   INT NOT NULL UNIQUE
+    cantidad_fechas   INT NOT NULL
+    created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  UNIQUE: cantidad_equipos
+  Índices: idx_equipos
+
+--------------------------------------------------------------------------------
+11. plantillas_fixture_detalle
+--------------------------------------------------------------------------------
+  Detalle de cada plantilla: partidos por fecha (local y visitante por número 1..N).
+  Campos:
+    id             INT AUTO_INCREMENT PRIMARY KEY
+    plantilla_id   INT NOT NULL  --> plantillas_fixture(id) ON DELETE CASCADE
+    numero_fecha   INT NOT NULL
+    local          INT NOT NULL   -- Número de equipo local (1..N)
+    visitante      INT NOT NULL   -- Número de equipo visitante (1..N)
+  UNIQUE: (plantilla_id, numero_fecha, local, visitante)
+  Índices: idx_plantilla_fecha
+
+--------------------------------------------------------------------------------
+12. fechas_fixture
+--------------------------------------------------------------------------------
+  Fechas/jornadas del fixture por torneo y zona.
+  Campos:
+    id             INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id      INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    zona_id        INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    numero_fecha   INT NOT NULL
+    fecha_partido  DATE NULL
+    activa         TINYINT(1) DEFAULT 1
+    created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  UNIQUE: (torneo_id, zona_id, numero_fecha)
+  Índices: idx_torneo, idx_zona, idx_numero_fecha
+
+--------------------------------------------------------------------------------
+13. partidos
+--------------------------------------------------------------------------------
+  Partidos por fecha, zona, categoría y equipos local/visitante.
+  Campos:
+    id                  INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id           INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    fecha_fixture_id    INT NOT NULL  --> fechas_fixture(id) ON DELETE RESTRICT
+    zona_id             INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    categoria_id        INT NOT NULL  --> categorias(id) ON DELETE RESTRICT
+    equipo_local_id     INT NOT NULL  --> equipos_torneo(id) ON DELETE RESTRICT
+    equipo_visitante_id INT NOT NULL  --> equipos_torneo(id) ON DELETE RESTRICT
+    goles_local         INT NULL
+    goles_visitante     INT NULL
+    jugado              TINYINT(1) DEFAULT 0
+    fecha_carga         TIMESTAMP NULL
+    observaciones       TEXT NULL
+    created_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  Índices: idx_torneo, idx_fecha_fixture, idx_zona_categoria, idx_equipos, idx_jugado
+
+--------------------------------------------------------------------------------
+14. posiciones
+--------------------------------------------------------------------------------
+  Tabla de posiciones por torneo, zona, categoría y equipo.
+  Campos:
+    id                  INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id           INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    zona_id             INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    categoria_id        INT NOT NULL  --> categorias(id) ON DELETE RESTRICT
+    equipo_id           INT NOT NULL  --> equipos_torneo(id) ON DELETE RESTRICT
+    partidos_jugados   INT DEFAULT 0
+    partidos_ganados   INT DEFAULT 0
+    partidos_empatados  INT DEFAULT 0
+    partidos_perdidos  INT DEFAULT 0
+    goles_a_favor       INT DEFAULT 0
+    goles_en_contra     INT DEFAULT 0
+    diferencia_goles    INT DEFAULT 0
+    puntos              INT DEFAULT 0
+    posicion            INT DEFAULT 0
+    updated_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  UNIQUE: (torneo_id, zona_id, categoria_id, equipo_id)
+  Índices: idx_torneo, idx_zona_categoria, idx_puntos
+
+--------------------------------------------------------------------------------
+15. descuentos
+--------------------------------------------------------------------------------
+  Descuentos de puntos por equipo (oficiales, promocional, por categoría).
+  Campos:
+    id                INT AUTO_INCREMENT PRIMARY KEY
+    torneo_id         INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    zona_id           INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    equipo_id         INT NOT NULL  --> equipos_torneo(id) ON DELETE RESTRICT
+    tipo              ENUM('oficiales','promocional','categoria') NOT NULL
+    categoria_id      INT NULL       --> categorias(id) ON DELETE RESTRICT
+    fecha_fixture_id  INT NOT NULL  --> fechas_fixture(id) ON DELETE RESTRICT
+    puntos_descuento  INT NOT NULL DEFAULT 0
+    observaciones     VARCHAR(255) NULL
+    created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  Índices: idx_torneo_zona, idx_equipo_tipo
+
+--------------------------------------------------------------------------------
+16. ascensos_descensos
+--------------------------------------------------------------------------------
+  Ascensos y descensos entre torneos (por club y zona).
+  Campos:
+    id                  INT AUTO_INCREMENT PRIMARY KEY
+    torneo_origen_id    INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    torneo_destino_id   INT NOT NULL  --> torneos(id) ON DELETE RESTRICT
+    club_id             INT NOT NULL  --> clubes(id) ON DELETE RESTRICT
+    zona_origen_id      INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    zona_destino_id     INT NOT NULL  --> zonas_torneo(id) ON DELETE RESTRICT
+    tipo                ENUM('ascenso','descenso','mantiene') NOT NULL
+    categoria_id        INT NULL       --> categorias(id) ON DELETE SET NULL
+    observaciones       TEXT NULL
+    created_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  Índices: idx_torneo_origen, idx_torneo_destino, idx_club
+
+================================================================================
+  RESUMEN: 16 tablas
+  - usuarios, torneos, categorias, clubes, personas, fichajes_torneo,
+  - zonas_torneo, equipos_torneo, jugadores_torneo,
+  - plantillas_fixture, plantillas_fixture_detalle, fechas_fixture, partidos,
+  - posiciones, descuentos, ascensos_descensos
+================================================================================

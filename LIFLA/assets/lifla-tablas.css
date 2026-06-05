@@ -1,0 +1,475 @@
+/**
+ * L.I.F.LA — vista de tablas por torneo, zona y categoría.
+ */
+body.prode-skin main.lifla-tablas-main {
+  max-width: min(100vw - 1.25rem, 56rem);
+}
+
+.lifla-tablas-hero {
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 174, 239, 0.25);
+  background: linear-gradient(135deg, rgba(0, 16, 40, 0.95) 0%, rgba(0, 29, 74, 0.92) 100%);
+  padding: 1.1rem 1.15rem;
+  margin-bottom: 1rem;
+  color: #f8fafc;
+}
+
+.lifla-tablas-hero__title {
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+}
+
+.lifla-tablas-hero__meta {
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.78);
+  margin: 0;
+}
+
+.lifla-tablas-hero__meta strong {
+  color: var(--lifla-cyan-light, #4dc9f6);
+}
+
+.lifla-torneo-switch {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.lifla-torneo-switch__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(248, 250, 252, 0.88);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.lifla-torneo-switch__btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 174, 239, 0.35);
+}
+
+.lifla-torneo-switch__btn--active {
+  background: linear-gradient(135deg, rgba(0, 29, 74, 0.95) 0%, rgba(0, 42, 92, 0.9) 100%);
+  border-color: rgba(0, 174, 239, 0.55);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.lifla-filter-block {
+  margin-bottom: 0.85rem;
+}
+
+.lifla-filter-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.55);
+  margin-bottom: 0.4rem;
+}
+
+.lifla-zona-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+@media (max-width: 575.98px) {
+  .lifla-zona-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lifla-zona-tabs__btn {
+  display: block;
+  text-align: center;
+  padding: 0.55rem 0.35rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.lifla-zona-tabs__btn:hover {
+  color: #fff;
+  border-color: rgba(0, 174, 239, 0.4);
+}
+
+.lifla-zona-tabs__btn--active {
+  background: rgba(0, 174, 239, 0.16);
+  border-color: rgba(0, 174, 239, 0.55);
+  color: var(--lifla-cyan-light, #4dc9f6);
+}
+
+.lifla-cat-scroll {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lifla-cat-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.lifla-cat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 174, 239, 0.35);
+  border-radius: 4px;
+}
+
+.lifla-cat-chip {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(248, 250, 252, 0.88);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.lifla-cat-chip:hover {
+  color: #fff;
+  border-color: rgba(102, 45, 145, 0.5);
+}
+
+.lifla-cat-chip--active {
+  background: linear-gradient(135deg, rgba(102, 45, 145, 0.45) 0%, rgba(0, 174, 239, 0.25) 100%);
+  border-color: rgba(0, 174, 239, 0.55);
+  color: #fff;
+}
+
+.lifla-cat-chip--general {
+  border-color: rgba(255, 213, 79, 0.35);
+}
+
+.lifla-cat-chip--general.lifla-cat-chip--active {
+  background: linear-gradient(135deg, rgba(0, 29, 74, 0.95) 0%, rgba(0, 174, 239, 0.35) 100%);
+}
+
+.lifla-tabla-card {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.35);
+}
+
+.lifla-tabla-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(92deg, rgba(0, 16, 40, 0.98) 0%, rgba(0, 29, 74, 0.95) 100%);
+  border-bottom: 1px solid rgba(0, 174, 239, 0.2);
+}
+
+.lifla-tabla-card__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.lifla-tabla-card__badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 174, 239, 0.15);
+  border: 1px solid rgba(0, 174, 239, 0.35);
+  color: var(--lifla-cyan-light, #4dc9f6);
+}
+
+.lifla-tabla-mini {
+  font-size: 0.78rem;
+  margin: 0;
+  color: #f8fafc;
+}
+
+.lifla-tabla-mini thead th {
+  background: rgba(0, 29, 74, 0.95);
+  color: rgba(248, 250, 252, 0.85);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 174, 239, 0.2);
+  white-space: nowrap;
+}
+
+.lifla-tabla-mini tbody td {
+  padding: 0.45rem 0.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lifla-tabla-mini tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lifla-tabla-mini .equipo-cell {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 9rem;
+}
+
+.lifla-tabla-mini .pos-1 td {
+  background: rgba(0, 174, 239, 0.12) !important;
+}
+
+.lifla-tabla-mini .pos-2 td {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.lifla-tabla-mini .pos-3 td {
+  background: rgba(102, 45, 145, 0.1) !important;
+}
+
+.lifla-tabla-mini td:nth-child(8) {
+  color: #f87171 !important;
+  font-weight: 600;
+}
+
+.lifla-tabla-mini thead th:nth-child(n + 3),
+.lifla-tabla-mini tbody td:nth-child(n + 3) {
+  text-align: right;
+}
+
+.lifla-tabla-mini tbody td:nth-child(3) {
+  color: var(--lifla-cyan-light, #4dc9f6);
+  font-weight: 700;
+}
+
+.lifla-tabla-footnote {
+  padding: 0.65rem 1rem;
+  font-size: 0.72rem;
+  color: rgba(248, 250, 252, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lifla-fecha-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lifla-fecha-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 174, 239, 0.12);
+  border: 1px solid rgba(0, 174, 239, 0.35);
+  color: var(--lifla-cyan-light, #4dc9f6);
+  text-decoration: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.lifla-fecha-nav__btn:hover {
+  color: #fff;
+  background: rgba(0, 174, 239, 0.22);
+}
+
+.lifla-fecha-nav__btn--disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.lifla-fecha-nav__actual {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  min-width: 5.5rem;
+  text-align: center;
+}
+
+.lifla-fixture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.lifla-fixture-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lifla-fixture-row--libre {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.lifla-fixture-row__club {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f8fafc;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lifla-fixture-row__club--local {
+  text-align: right;
+}
+
+.lifla-fixture-row__club--visit {
+  text-align: left;
+}
+
+.lifla-fixture-row__vs {
+  text-align: center;
+  font-size: 0.68rem;
+  color: rgba(248, 250, 252, 0.55);
+  line-height: 1.2;
+}
+
+.lifla-fixture-row__vs strong {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--lifla-cyan-light, #4dc9f6);
+  font-weight: 700;
+}
+
+.lifla-fixture-meta {
+  display: block;
+  font-size: 0.62rem;
+  color: rgba(248, 250, 252, 0.45);
+  margin-top: 0.1rem;
+}
+
+.lifla-tabla-card__body {
+  padding: 0.75rem 1rem 1rem;
+}
+
+body.prode-skin .fadijuego-tabbar.lifla-tabbar-5 {
+  padding-left: 0.15rem;
+  padding-right: 0.15rem;
+}
+
+body.prode-skin .fadijuego-tabbar.lifla-tabbar-5 .fadijuego-tabbar__item {
+  min-width: 0;
+  flex: 1 1 0;
+  padding-left: 0.15rem;
+  padding-right: 0.15rem;
+}
+
+body.prode-skin .fadijuego-tabbar.lifla-tabbar-5 .fadijuego-tabbar__ico {
+  font-size: 1rem;
+}
+
+.lifla-club-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.lifla-club-card {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lifla-club-card__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.lifla-club-card__meta {
+  font-size: 0.68rem;
+  color: rgba(248, 250, 252, 0.6);
+}
+
+.lifla-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.5rem;
+}
+
+.lifla-stat-card {
+  text-align: center;
+  padding: 1rem 0.5rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lifla-stat-card__num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--lifla-cyan-light, #4dc9f6);
+  line-height: 1.1;
+}
+
+.lifla-stat-card__lbl {
+  font-size: 0.68rem;
+  color: rgba(248, 250, 252, 0.65);
+  margin-top: 0.25rem;
+}
+
+
+.lifla-zona-tabs--solo {
+  grid-template-columns: minmax(0, 8.5rem);
+}
+
+.lifla-zona-tabs--solo .lifla-zona-tabs__btn {
+  width: 100%;
+}
+
+.lifla-info-zona-unica {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(0, 174, 239, 0.08);
+  border: 1px dashed rgba(0, 174, 239, 0.28);
+  font-size: 0.75rem;
+  color: rgba(248, 250, 252, 0.75);
+  margin-bottom: 0.85rem;
+}

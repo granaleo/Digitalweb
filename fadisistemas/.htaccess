@@ -1,0 +1,72 @@
+# Ubicación: public_html (junto a index.php). En la raíz de la cuenta /home/... NO sirve para el sitio.
+
+DirectoryIndex index.php
+
+# Evita listado de carpetas si no hay index (Apache).
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Sin acceso HTTP directo a credenciales (los require/include de PHP siguen funcionando).
+<IfModule mod_authz_core.c>
+    <Files "config.php">
+        Require all denied
+    </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <Files "config.php">
+        Order allow,deny
+        Deny from all
+    </Files>
+</IfModule>
+
+# Respaldos / SQL / logs no deben descargarse por URL.
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|bak|log|old)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(sql|bak|log|old)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Si el hosting ignora DirectoryIndex, "/" igual carga index.php
+    RewriteRule ^$ index.php [L]
+    # No hay carpeta /admin: misma URL que en otros sitios, pero sirve admin.php
+    RewriteRule ^admin/?$ admin.php [L,QSA]
+</IfModule>
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php7_module>
+   php_flag display_errors Off
+   php_value max_execution_time 60
+   php_value max_input_time 60
+   php_value max_input_vars 1000
+   php_value memory_limit 32M
+   php_value post_max_size 8M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php74"
+   php_value upload_max_filesize 8M
+   php_flag zlib.output_compression Off
+</IfModule>
+<IfModule lsapi_module>
+   php_flag display_errors Off
+   php_value max_execution_time 60
+   php_value max_input_time 60
+   php_value max_input_vars 1000
+   php_value memory_limit 32M
+   php_value post_max_size 8M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php74"
+   php_value upload_max_filesize 8M
+   php_flag zlib.output_compression Off
+</IfModule>
+# END cPanel-generated php ini directives, do not edit

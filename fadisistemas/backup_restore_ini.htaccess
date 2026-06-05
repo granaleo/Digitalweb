@@ -1,0 +1,4 @@
+# Descomentá y subí como .htaccess en la carpeta donde está backup_restore.php
+# si el restore sigue dando error 500 (límites del servidor).
+# php_value max_execution_time 600
+# php_value memory_limit 512M

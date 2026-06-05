@@ -1,0 +1,68 @@
+/**
+ * Estilos modernos para el menú del header (Inicio, Tablas, Cómo llegar, etc.)
+ * Para revertir: borrar este archivo y quitar el <link> que lo carga en index.php
+ * y en includes/header_publico.php
+ */
+.site-header .nav-public {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+.site-header .nav-public .nav-link {
+    color: #fff;
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.site-header .nav-public .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+.site-header .nav-public .nav-link:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+}
+/* Botón INGRESAR en el menú: rectangular como los demás, fondo blanco */
+.site-header .nav-public .btn-ingresar-header {
+    background: #fff;
+    color: #1e3a5f !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    padding: 0.5rem 1rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    min-height: 2.5rem;
+    box-sizing: border-box;
+}
+.site-header .nav-public .btn-ingresar-header:hover {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1e3a5f !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+@media (max-width: 767.98px) {
+    .site-header .nav-public {
+        gap: 0.5rem;
+        padding: 0.4rem 0;
+        justify-content: flex-start;
+    }
+    .site-header .nav-public .nav-link {
+        padding: 0.55rem 0.7rem;
+        min-height: 2.75rem;
+        font-size: 0.85rem;
+    }
+}

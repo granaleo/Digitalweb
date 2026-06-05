@@ -1,0 +1,40 @@
+# Dependencias
+**/vendor/
+node_modules/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+**/config.php
+!**/config.example.php
+
+# Subidas, respaldos y datos en runtime
+**/uploads/
+**/backup_restore_uploads/
+**/planilla_extract/
+fadisistemas/data/*.sqlite
+fadisistemas/data/*.db
+turnera_demo/data/
+
+# Logs
+*.log
+error_log
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# PHP / temporales
+.phpunit.result.cache
+~$*.xlsx
+~$*.xls
+
+# Repos git anidados / backups locales
+**/.git.corrupt.bak/

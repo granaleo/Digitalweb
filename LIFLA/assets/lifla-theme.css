@@ -1,0 +1,224 @@
+/**
+ * L.I.F.LA — paleta extraída del logo oficial.
+ * Navy #001D4A · Cyan #00AEEF · Purple #662D91
+ */
+:root {
+  --lifla-navy: #001d4a;
+  --lifla-navy-dark: #001028;
+  --lifla-navy-mid: #002a5c;
+  --lifla-cyan: #00aeef;
+  --lifla-cyan-light: #4dc9f6;
+  --lifla-purple: #662d91;
+  --lifla-purple-light: #8e44c9;
+  --lifla-grey: #cccccc;
+}
+
+body.prode-skin.bg-light {
+  background:
+    radial-gradient(1200px 600px at 82% -8%, rgba(0, 174, 239, 0.16), transparent 55%),
+    radial-gradient(900px 500px at 8% 28%, rgba(102, 45, 145, 0.14), transparent 50%),
+    linear-gradient(168deg, #000814 0%, #001028 36%, #001d4a 100%) fixed !important;
+}
+
+body.prode-skin .navbar.navbar-dark.bg-primary {
+  background: linear-gradient(
+    92deg,
+    rgba(0, 16, 40, 0.98) 0%,
+    rgba(0, 29, 74, 0.97) 42%,
+    rgba(0, 42, 92, 0.96) 100%
+  ) !important;
+  border-bottom: 2px solid rgba(0, 174, 239, 0.35);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.prode-skin .navbar .fadijuego-navbar-logo {
+  height: 46px;
+  max-width: 160px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+body.prode-skin .navbar .lifla-navbar-brand-text {
+  line-height: 1.15;
+  min-width: 0;
+}
+
+body.prode-skin .navbar .lifla-navbar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+body.prode-skin .navbar .lifla-navbar-tagline {
+  font-size: 0.62rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: rgba(248, 250, 252, 0.78);
+  margin-top: 0.12rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  body.prode-skin .navbar .lifla-navbar-tagline {
+    font-size: 0.55rem;
+    white-space: normal;
+    max-width: 9.5rem;
+    line-height: 1.2;
+  }
+}
+
+body.prode-skin .prode-header__link,
+body.prode-skin .fadijuego-home-hero__countdown-caption strong,
+body.prode-skin .fadijuego-dash-card__link-prode {
+  color: var(--lifla-cyan-light) !important;
+}
+
+body.prode-skin .prode-header__link,
+body.prode-skin .fadijuego-dash-card__link-prode {
+  border-bottom-color: rgba(0, 174, 239, 0.45) !important;
+}
+
+body.prode-skin .prode-header__link:hover,
+body.prode-skin .fadijuego-dash-card__link-prode:hover {
+  color: #fff !important;
+  border-bottom-color: rgba(77, 201, 246, 0.75) !important;
+}
+
+body.prode-skin .fadijuego-home-hero__title-accent {
+  color: var(--lifla-cyan);
+  text-shadow: 0 0 24px rgba(0, 174, 239, 0.35);
+}
+
+body.prode-skin .fadijuego-tabbar__item--active {
+  color: var(--lifla-cyan-light) !important;
+}
+
+body.prode-skin .fadijuego-tabbar {
+  background: linear-gradient(180deg, rgba(0, 16, 40, 0.98) 0%, rgba(0, 29, 74, 0.99) 100%);
+  border-top-color: rgba(0, 174, 239, 0.28);
+}
+
+body.prode-skin .fadijuego-dash-card__badge {
+  background: rgba(0, 174, 239, 0.14);
+  border-color: rgba(0, 174, 239, 0.38);
+  color: var(--lifla-cyan-light);
+}
+
+body.prode-skin .fadijuego-dash-card__badge--accent {
+  background: linear-gradient(135deg, rgba(102, 45, 145, 0.35) 0%, rgba(0, 174, 239, 0.22) 100%);
+  border-color: rgba(0, 174, 239, 0.45);
+  color: var(--lifla-cyan-light);
+}
+
+body.prode-skin .fadijuego-home-hero__cta--pendiente {
+  background: linear-gradient(180deg, var(--lifla-purple) 0%, var(--lifla-purple-light) 55%, var(--lifla-cyan) 100%) !important;
+  border-color: rgba(0, 174, 239, 0.45) !important;
+}
+
+body.prode-skin .fadijuego-home-hero__cta--pendiente:hover {
+  background: linear-gradient(180deg, #7b3aad 0%, #9b59d0 50%, var(--lifla-cyan-light) 100%) !important;
+}
+
+.prode-partido-card {
+  border-left-color: var(--lifla-cyan);
+}
+
+.pick-group .btn-check:checked + .btn-outline-primary {
+  background-color: var(--lifla-navy-mid);
+  border-color: var(--lifla-cyan);
+}
+
+body.prode-skin .fadijuego-home-hero--prode {
+  border-color: rgba(0, 174, 239, 0.28);
+  background: linear-gradient(135deg, #000814 0%, #001028 45%, #001d4a 100%);
+}
+
+body.prode-skin .fadijuego-home-hero__shade {
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(0, 8, 20, 0.99) 0%,
+      rgba(0, 16, 40, 0.94) 20%,
+      rgba(0, 29, 74, 0.72) 38%,
+      rgba(0, 29, 74, 0.28) 55%,
+      transparent 72%
+    ),
+    radial-gradient(ellipse 85% 65% at 88% 42%, rgba(102, 45, 145, 0.22) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 75% 60%, rgba(0, 174, 239, 0.12) 0%, transparent 55%);
+}
+
+body.prode-skin .fadijuego-home-hero__cd-block {
+  border-color: rgba(0, 174, 239, 0.22);
+  background: rgba(0, 29, 74, 0.55);
+}
+
+body.prode-skin .fadijuego-home-hero__cd-num {
+  color: var(--lifla-cyan-light);
+}
+
+body.prode-skin .fadijuego-dash-table__lead {
+  background: rgba(0, 174, 239, 0.12) !important;
+}
+
+body.prode-skin .fadijuego-dash-table__lead td {
+  color: var(--lifla-cyan-light) !important;
+}
+
+body.prode-skin .btn-primary {
+  --bs-btn-bg: var(--lifla-navy-mid);
+  --bs-btn-border-color: var(--lifla-cyan);
+  --bs-btn-hover-bg: var(--lifla-purple);
+  --bs-btn-hover-border-color: var(--lifla-cyan-light);
+  --bs-btn-active-bg: var(--lifla-navy);
+  --bs-btn-active-border-color: var(--lifla-cyan);
+}
+
+body.prode-skin .btn-outline-light:hover {
+  background: rgba(0, 174, 239, 0.12);
+  border-color: var(--lifla-cyan);
+  color: var(--lifla-cyan-light);
+}
+
+body.prode-skin .text-success {
+  color: var(--lifla-cyan-light) !important;
+}
+
+body.prode-skin .fadijuego-dash-card__subhint--warn {
+  color: var(--lifla-cyan) !important;
+}
+
+body.prode-skin .fadijuego-dash-card__subhint--ok {
+  color: var(--lifla-cyan-light) !important;
+}
+
+body.prode-skin .fadijuego-site-footer {
+  background: #fff !important;
+  color: var(--lifla-navy) !important;
+  border-top-color: rgba(0, 174, 239, 0.25) !important;
+}
+
+.lifla-torneo-entry:hover .fadijuego-dash-card {
+  border-color: rgba(0, 174, 239, 0.45);
+}
+
+.lifla-torneo-entry__inner {
+  cursor: pointer;
+  align-items: center !important;
+}
+
+.lifla-torneo-entry__cta {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--lifla-cyan-light);
+  white-space: nowrap;
+}
+
+.lifla-torneo-entry:hover .lifla-torneo-entry__cta {
+  color: #fff;
+}
+
+body.prode-skin .navbar-nav .nav-link.active {
+  color: var(--lifla-cyan-light) !important;
+}
+

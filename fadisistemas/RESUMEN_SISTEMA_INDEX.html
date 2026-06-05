@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen del sistema desde index.php</title>
+    <style>
+        :root { --bg: #f8f9fa; --text: #212529; --border: #dee2e6; --accent: #1e3a5f; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--bg); color: var(--text); line-height: 1.6; }
+        h1 { font-size: 1.75rem; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; margin-top: 0; }
+        h2 { font-size: 1.25rem; color: var(--accent); margin-top: 2rem; margin-bottom: 0.75rem; }
+        h3 { font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin: 0.5rem 0; }
+        ul, ol { margin: 0.5rem 0; padding-left: 1.5rem; }
+        li { margin: 0.25rem 0; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        pre { background: #2d3748; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; }
+        code { background: #e9ecef; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+        th { background: var(--accent); color: #fff; }
+        tr:nth-child(even) { background: #f1f3f5; }
+        .meta { font-size: 0.85rem; color: #6c757d; margin: 1rem 0; }
+        @media print {
+            body { background: #fff; padding: 1rem; }
+            pre { background: #f1f3f5; color: #212529; border: 1px solid var(--border); }
+            a { color: var(--text); }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Resumen del sistema desde index.php – Flujo de datos y tablas</h1>
+
+<h2>1. Entrada al sistema</h2>
+<p><strong>Archivo:</strong> <code>index.php</code></p>
+<p><strong>Acceso:</strong> Página principal pública (ej: <code>http://localhost/fadi/index.php</code> o <code>index.php?division_1=2&categoria_3=5&fecha_resultados=3&fecha_fixture=4</code>).</p>
+<hr>
+
+<h2>2. Orden de ejecución (flujo)</h2>
+<pre><code>1. config.php           → Configuración (DB, entorno, sesión).
+2. Database.php         → Conexión a la base de datos.
+3. contador_visitas.php → Cuenta visitas (archivo JSON, no BD).
+4. index.php (PHP)      → Carga torneo, zonas, categorías.
+5. index_bloques_data.php → Parámetros GET, tablas y datos de resultados/fixture.
+6. index.php (PHP)      → Completa datos propios (fecha en juego hoy, fixture con partidos).
+7. index.php (HTML)     → Pinta la página con los 3 bloques.</code></pre>
+<p><strong>Navegación por AJAX (sin recargar):</strong></p>
+<ul>
+<li>El usuario cambia división, categoría o fecha (flechas o selects).</li>
+<li>JavaScript lee el formulario, arma <code>division_1</code>, <code>categoria_3</code>, <code>fecha_resultados</code>, <code>fecha_fixture</code>.</li>
+<li>Pide <code>index_ajax.php?division_1=…&categoria_3=…&fecha_resultados=…&fecha_fixture=…</code>.</li>
+<li><code>index_ajax.php</code> usa los mismos <code>config</code>, <code>Database</code>, <code>zonas</code>, <code>categorias</code> y <strong>vuelve a incluir</strong> <code>index_bloques_data.php</code> con esos GET.</li>
+<li>Responde <strong>JSON</strong> <code>{ "ok": true, "html": "…" }</code> con el HTML de las 3 columnas.</li>
+<li>El script reemplaza el contenido de <code>#ajax-row-contenedor</code> y actualiza la URL con <code>history.replaceState</code>.</li>
+</ul>
+<hr>
+
+<h2>3. Parámetros de la URL (GET) y origen</h2>
+<table>
+<thead><tr><th>Parámetro</th><th>Uso</th><th>Valor por defecto / origen</th></tr></thead>
+<tbody>
+<tr><td><code>division_1</code></td><td>Zona/división a mostrar</td><td>Primera zona del torneo, o cookie <code>fadi_division</code></td></tr>
+<tr><td><code>categoria_3</code></td><td>Categoría de la tabla 3</td><td>Primera categoría activa</td></tr>
+<tr><td><code>fecha_resultados</code></td><td>Número de fecha de resultados</td><td>Última fecha con resultados cargados, o 1</td></tr>
+<tr><td><code>fecha_fixture</code></td><td>Número de fecha del fixture</td><td>Siguiente a la última jugada, o 1</td></tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong><br>
+<code>index.php?division_1=2&categoria_3=5&fecha_resultados=3&fecha_fixture=4</code><br>
+→ División 2, categoría 5, resultados de la fecha 3, fixture de la fecha 4.</p>
+<hr>
+
+<h2>4. Tablas de la base de datos: solo lectura en index</h2>
+<p>En <strong>index.php</strong> e <strong>index_ajax.php</strong> no se hace ningún <code>INSERT</code>, <code>UPDATE</code> ni <code>DELETE</code>. Solo <strong>consultas SELECT</strong>.<br>
+Las tablas que se <strong>leen</strong> son:</p>
+<hr>
+
+<h3>4.1 <code>torneos</code></h3>
+<ul>
+<li><strong>Uso:</strong> Saber qué torneo está activo.</li>
+<li><strong>Consulta:</strong> <code>SELECT * FROM torneos WHERE activo = 1 LIMIT 1</code></li>
+<li><strong>Datos usados:</strong> <code>id</code>, <code>nombre</code> (para el encabezado).</li>
+</ul>
+<hr>
+
+<h3>4.2 <code>zonas_torneo</code></h3>
+<ul>
+<li><strong>Uso:</strong> Listado de divisiones del torneo activo.</li>
+<li><strong>Consulta:</strong> <code>SELECT * FROM zonas_torneo WHERE torneo_id = {id} AND nombre != 'F' ORDER BY nombre</code></li>
+<li><strong>Datos usados:</strong> <code>id</code>, <code>nombre</code> (selectores de división, títulos “Div. X”).</li>
+</ul>
+<hr>
+
+<h3>4.3 <code>categorias</code></h3>
+<ul>
+<li><strong>Uso:</strong> Categorías activas (por año) para tablas y resultados.</li>
+<li><strong>Consulta:</strong> <code>SELECT * FROM categorias WHERE activa = 1 ORDER BY año_nacimiento ASC</code></li>
+<li><strong>Datos usados:</strong> <code>id</code>, <code>nombre</code>, <code>año_nacimiento</code> (tabla por categoría, orden de juego, resultados por categoría).</li>
+</ul>
+<hr>
+
+<h3>4.4 <code>posiciones</code></h3>
+<ul>
+<li><strong>Uso:</strong> Puntos y estadísticas por equipo (tablas de posiciones).</li>
+<li><strong>Consultas:</strong>
+<ul>
+<li><strong>Tabla general (bloque 1):</strong> suma de las primeras 6 categorías por zona.<br>
+<code>SELECT p.equipo_id, SUM(p.partidos_jugados), SUM(p.partidos_ganados), … FROM posiciones p WHERE torneo_id = ? AND zona_id = ? AND categoria_id IN (ids_primeras_6) GROUP BY p.equipo_id ORDER BY puntos DESC, …</code></li>
+<li><strong>Tabla promocional:</strong> últimas 2 categorías, misma zona.<br>
+<code>… AND categoria_id IN (ids_promocional) …</code></li>
+<li><strong>Tabla por categoría (bloque 3):</strong> una sola categoría.<br>
+<code>SELECT … FROM posiciones p WHERE … AND categoria_id = ? …</code></li>
+</ul></li>
+<li><strong>Datos usados:</strong> equipo_id, partidos_jugados, partidos_ganados, partidos_empatados, partidos_perdidos, goles_a_favor, goles_en_contra, puntos. Luego se restan descuentos para <code>puntos_net</code>.</li>
+</ul>
+<hr>
+
+<h3>4.5 <code>descuentos</code></h3>
+<ul>
+<li><strong>Uso:</strong> Restar puntos por descuentos (oficiales, por categoría, promocional).</li>
+<li><strong>Consultas:</strong><br>
+<code>SELECT equipo_id, COALESCE(SUM(puntos_descuento),0) AS dto FROM descuentos WHERE torneo_id = ? AND zona_id = ? AND (tipo = 'oficiales' OR (tipo = 'categoria' AND categoria_id IN (...))) GROUP BY equipo_id</code><br>
+(y variantes para promocional / una categoría).</li>
+<li><strong>Datos usados:</strong> Solo lectura para calcular <code>dto</code> y <code>puntos_net</code> en cada tabla.</li>
+</ul>
+<hr>
+
+<h3>4.6 <code>equipos_torneo</code></h3>
+<ul>
+<li><strong>Uso:</strong> Equipos de la zona cuando no hay filas en <code>posiciones</code>, y para unir partidos con clubes.</li>
+<li><strong>Consultas:</strong>
+<ul>
+<li>Listado de equipos de la zona (con club) para tablas en cero.<br>
+<code>SELECT e.id AS equipo_id, c.nombre AS equipo_nombre, c.escudo … FROM equipos_torneo e INNER JOIN clubes c ON e.club_id = c.id WHERE torneo_id = ? AND zona_id = ? AND activo = 1 AND c.nombre != 'LIBRE' ORDER BY c.nombre</code></li>
+<li>En partidos: JOIN con <code>partidos</code> para obtener <code>local_nombre</code>, <code>visitante_nombre</code> y orden.</li>
+</ul></li>
+<li><strong>Datos usados:</strong> <code>id</code>, <code>club_id</code>, <code>numero_equipo</code> (orden).</li>
+</ul>
+<hr>
+
+<h3>4.7 <code>clubes</code></h3>
+<ul>
+<li><strong>Uso:</strong> Nombre y escudo de cada equipo.</li>
+<li><strong>Consultas:</strong> Siempre vía JOIN con <code>equipos_torneo</code> (ej. para completar nombres en <code>posiciones</code> o en partidos).</li>
+<li><strong>Datos usados:</strong> <code>nombre</code>, <code>escudo</code>. Se excluye “LIBRE” en tablas.</li>
+</ul>
+<hr>
+
+<h3>4.8 <code>fechas_fixture</code></h3>
+<ul>
+<li><strong>Uso:</strong> Fechas de juego (número y día que se juega) por zona.</li>
+<li><strong>Consultas:</strong>
+<ul>
+<li>Número de fecha que se juega “hoy”:<br>
+<code>SELECT numero_fecha FROM fechas_fixture WHERE torneo_id = ? AND zona_id = ? AND fecha_partido = ? LIMIT 1</code></li>
+<li>Última fecha con resultados:<br>
+<code>SELECT ff.numero_fecha, ff.fecha_partido, … FROM fechas_fixture ff INNER JOIN partidos p ON ff.id = p.fecha_fixture_id WHERE … AND p.jugado = 1 AND goles_local IS NOT NULL … ORDER BY ff.numero_fecha DESC LIMIT 1</code></li>
+<li>Lista de números de fecha de la zona:<br>
+<code>SELECT DISTINCT numero_fecha FROM fechas_fixture WHERE torneo_id = ? AND zona_id = ? ORDER BY numero_fecha ASC</code></li>
+<li>Para la fecha de resultados: <code>zona_nombre</code> y <code>fecha_partido</code> (incluye en <code>fecha_resultados_info</code>).</li>
+<li>Para el fixture navegable: <code>numero_fecha</code>, <code>fecha_partido</code>, <code>zona_id</code> de la fecha mostrada.</li>
+</ul></li>
+<li><strong>Datos usados:</strong> <code>id</code>, <code>numero_fecha</code>, <code>fecha_partido</code>, <code>zona_id</code> (y JOIN con <code>zonas_torneo</code> para nombre).</li>
+</ul>
+<hr>
+
+<h3>4.9 <code>partidos</code></h3>
+<ul>
+<li><strong>Uso:</strong> Enfrentamientos y resultados por fecha y categoría.</li>
+<li><strong>Consultas:</strong>
+<ul>
+<li>Última fecha con algún partido jugado (para determinar “última fecha con resultados”).</li>
+<li>Partidos de la <strong>fecha de resultados</strong> seleccionada: por <code>fecha_fixture_id</code>, agrupados por local/visitante, con goles por categoría.<br>
+<code>SELECT … FROM partidos p … WHERE p.fecha_fixture_id = ?</code> y por cada par local/visitante y categoría: <code>goles_local</code>, <code>goles_visitante</code>.</li>
+<li>Partidos de la <strong>fecha de fixture</strong> mostrada (solo cruces Local vs Visitante, sin goles).<br>
+<code>SELECT p.*, cl.nombre AS local_nombre, cv.nombre AS visitante_nombre … WHERE p.fecha_fixture_id = ? ORDER BY el.numero_equipo, ev.numero_equipo …</code></li>
+</ul></li>
+<li><strong>Datos usados:</strong> <code>equipo_local_id</code>, <code>equipo_visitante_id</code>, <code>fecha_fixture_id</code>, <code>categoria_id</code>, <code>goles_local</code>, <code>goles_visitante</code>, <code>jugado</code>.</li>
+</ul>
+<hr>
+
+<h2>5. Resumen por tabla: ¿se modifica o solo se lee?</h2>
+<table>
+<thead><tr><th>Tabla</th><th>En index / index_ajax</th><th>Operación</th></tr></thead>
+<tbody>
+<tr><td>torneos</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>zonas_torneo</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>categorias</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>posiciones</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>descuentos</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>equipos_torneo</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>clubes</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>fechas_fixture</td><td>Solo lectura</td><td>SELECT</td></tr>
+<tr><td>partidos</td><td>Solo lectura</td><td>SELECT</td></tr>
+</tbody>
+</table>
+<p>Ninguna de estas tablas se <strong>modifica</strong> (INSERT/UPDATE/DELETE) desde la parte pública del index.</p>
+<hr>
+
+<h2>6. Contador de visitas (fuera de la BD)</h2>
+<ul>
+<li><strong>Archivo:</strong> <code>includes/contador_visitas.php</code></li>
+<li><strong>Acción:</strong> Incrementa un contador y guarda la IP con timestamp en un <strong>archivo JSON</strong> (<code>data/contador_visitas.json</code>). Si la misma IP entra en menos de 15 minutos, no suma.</li>
+<li><strong>No usa base de datos.</strong></li>
+<li><strong>Uso en index:</strong> <code>$visitas = contadorVisitas();</code> y se muestra en el header (“Visitas X”).</li>
+</ul>
+<hr>
+
+<h2>7. Archivos que intervienen en el flujo del index</h2>
+<table>
+<thead><tr><th>Archivo</th><th>Rol</th></tr></thead>
+<tbody>
+<tr><td><code>config.php</code></td><td>Constantes de BD, URL, sesión, zona horaria.</td></tr>
+<tr><td><code>includes/Database.php</code></td><td>Singleton de conexión MySQLi.</td></tr>
+<tr><td><code>includes/contador_visitas.php</code></td><td>Contador en archivo (no BD).</td></tr>
+<tr><td><code>includes/index_bloques_data.php</code></td><td>Parámetros GET, tablas 1/promocional/3, resultados y fixture (fechas, partidos, zona).</td></tr>
+<tr><td><code>index.php</code></td><td>Carga inicial, include del bloque de datos, datos extra (fecha en juego hoy, fixture con partidos), HTML completo.</td></tr>
+<tr><td><code>index_ajax.php</code></td><td>Misma lógica de datos vía GET + include; devuelve solo el HTML de las 3 columnas en JSON.</td></tr>
+</tbody>
+</table>
+<hr>
+
+<h2>8. Ejemplo de flujo de datos con una URL</h2>
+<p><strong>URL:</strong><br>
+<code>index.php?division_1=2&categoria_3=5&fecha_resultados=3&fecha_fixture=4</code></p>
+<ol>
+<li><strong>config.php</strong> define BD y entorno.</li>
+<li><strong>index.php</strong> carga:
+<ul>
+<li>Torneo activo desde <code>torneos</code>.</li>
+<li>Zonas desde <code>zonas_torneo</code> (torneo activo).</li>
+<li>Categorías desde <code>categorias</code>.</li>
+</ul></li>
+<li><strong>index_bloques_data.php</strong> recibe GET:
+<ul>
+<li><code>division_ids[1] = 2</code>, <code>categoria_3_id = 5</code>, <code>fecha_resultados_get = 3</code>, <code>fecha_fixture_nav = 4</code>.</li>
+<li>Lee <code>posiciones</code> + <code>descuentos</code> + <code>equipos_torneo</code> + <code>clubes</code> para: Tabla general (zona 2, primeras 6 categorías), Tabla promocional (zona 2, últimas 2 categorías), Tabla por categoría (zona 2, categoría 5).</li>
+<li>Lee <code>fechas_fixture</code> y <code>partidos</code> para: Última fecha con resultados, lista de fechas, fecha 3 como “resultados”, fecha 4 como “fixture”. Partidos de la fecha 3 (resultados por categoría) y de la fecha 4 (cruces para el fixture).</li>
+</ul></li>
+<li><strong>index.php</strong> (tras el include):
+<ul>
+<li>Consulta si existe fecha con <code>fecha_partido = hoy</code> en <code>fechas_fixture</code> → <code>$fecha_en_juego_hoy</code>.</li>
+<li>Si hay torneo y zona, rearma resultados de la fecha 3 con más detalle (index usa su propio bucle de partidos por categoría) y fixture de la fecha 4.</li>
+</ul></li>
+<li><strong>HTML:</strong> Se pintan:
+<ul>
+<li>Cuadro “En juego hoy la fecha: N” (si aplica).</li>
+<li>Columna 1: Tabla general Div. 2, Tabla promocional, Tabla categoría 5.</li>
+<li>Columna 2: (espacios/publicidad), Fixture fecha 4 con “En vivo” si esa fecha es hoy.</li>
+<li>Columna 3: Resultados fecha 3 con “En vivo” si esa fecha es hoy.</li>
+</ul></li>
+</ol>
+<p>Si el usuario cambia a “Fecha siguiente” con la flecha:</p>
+<ul>
+<li>JavaScript pone <code>fecha_resultados=4</code> en un input oculto y llama a <code>index_ajax.php?…&fecha_resultados=4&…</code>.</li>
+<li><code>index_ajax.php</code> repite el flujo con <code>fecha_resultados=4</code> y devuelve el HTML de las 3 columnas; el navegador reemplaza solo <code>#ajax-row-contenedor</code>.</li>
+</ul>
+<hr>
+
+<h2>9. Resumen final</h2>
+<ul>
+<li><strong>index.php</strong> es la página principal que muestra torneo activo, tablas (general, promocional, por categoría), fixture por fecha y resultados por fecha.</li>
+<li>Toda la información sale de <strong>lecturas</strong> a: <code>torneos</code>, <code>zonas_torneo</code>, <code>categorias</code>, <code>posiciones</code>, <code>descuentos</code>, <code>equipos_torneo</code>, <code>clubes</code>, <code>fechas_fixture</code>, <code>partidos</code>. <strong>No se modifica ninguna tabla</strong> desde index ni index_ajax.</li>
+<li>La navegación por división, categoría y fechas puede ser por <strong>recarga</strong> (form GET) o por <strong>AJAX</strong> (index_ajax.php devuelve HTML en JSON).</li>
+<li>El contador de visitas usa <strong>archivo</strong> (JSON), no base de datos.</li>
+<li>Los parámetros <code>division_1</code>, <code>categoria_3</code>, <code>fecha_resultados</code>, <code>fecha_fixture</code> gobiernan qué zona, categoría y fechas se muestran en cada bloque.</li>
+</ul>
+
+<p class="meta">Exportado desde RESUMEN_SISTEMA_INDEX.md — Para guardar como PDF: Archivo → Imprimir → Guardar como PDF (o Imprimir a PDF).</p>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Copiar como ".htaccess" SOLO en XAMPP si necesitás subir imports grandes.
+# NO subir este archivo tal cual al hosting: php_value en muchos servidores provoca error 500.
+<IfModule mod_php.c>
+    php_value upload_max_filesize 64M
+    php_value post_max_size 64M
+</IfModule>

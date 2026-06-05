@@ -1,0 +1,37 @@
+# Composer
+/vendor/
+
+# Configuración local / credenciales (usar config.example.php como plantilla)
+/config.php
+
+# Subidas y respaldos generados
+/uploads/
+/backup_restore_uploads/
+/planilla_extract/
+
+# Datos locales opcionales (ajustá si querés versionar algo dentro)
+/data/*.sqlite
+/data/*.db
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Logs y caché
+*.log
+.phpunit.result.cache
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Archivos temporales de Excel/planillas si se generan en raíz
+~$*.xlsx
+~$*.xls

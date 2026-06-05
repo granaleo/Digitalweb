@@ -1,0 +1,104 @@
+Fichaje desde Excel - 2026-03-02 15:13:29
+Torneo ID: 5 - Apertura 2026
+Personas creadas: 1625
+Personas existentes reutilizadas: 15
+Fichajes agregados: 1632
+Fichajes omitidos: 8
+
+--- Advertencias / errores ---
+- Fila 62 (DNI 58871774): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 80 (DNI 53202979): Categoría del Excel (2013) no coincide con año de nacimiento (2020). Se usó la categoría por fecha de nacimiento.
+- Fila 147 (DNI 58737288): Categoría del Excel (2020) no coincide con año de nacimiento (2019). Se usó la categoría por fecha de nacimiento.
+- Fila 150 (DNI 58749150): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 151 (DNI 58626247): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 152 (DNI 58705864): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 155 (DNI 58710369): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 672 (DNI 54137000): Categoría del Excel (2015) no coincide con año de nacimiento (2014). Se usó la categoría por fecha de nacimiento.
+- Fila 716 (DNI 58900693): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 797 (DNI 59084328): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 799 (DNI 58738166): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 800 (DNI 58710179): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 864 (DNI 55887580): Categoría del Excel (2017) no coincide con año de nacimiento (2014). Se usó la categoría por fecha de nacimiento.
+- Fila 871 (DNI 56856775): Categoría del Excel (2018) no coincide con año de nacimiento (2016). Se usó la categoría por fecha de nacimiento.
+- Fila 889 (DNI 58813908): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1133 (DNI 59027883): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1136 (DNI 58897132): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1223 (DNI 58709781): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1225 (DNI 58902576): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1226 (DNI 58849092): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1313 (DNI 58756005): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1317 (DNI 58715568): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1318 (DNI 58715568): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1387 (DNI 58715364): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1388 (DNI 58815564): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1389 (DNI 59007241): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1475 (DNI 58756997): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+- Fila 1620 (DNI 58897240): Categoría del Excel (2020) no coincide con año de nacimiento (2021). Se usó la categoría por fecha de nacimiento.
+
+--- Personas con datos faltantes ---
+- Fila 48 - DNI: SIN-DNI-1 - Sin apellido, JAMES - Faltantes: DNI, Fecha de nacimiento
+- Fila 51 - DNI: SIN-DNI-2 - SANABRIA, KAHEL - Faltantes: DNI
+- Fila 61 - DNI: SIN-DNI-3 - Sin apellido, TOMAS - Faltantes: DNI, Fecha de nacimiento
+- Fila 172 - DNI: 53371241 - FIGUEROA, ROMEO - Faltantes: Fecha de nacimiento
+- Fila 174 - DNI: 53378371 - SMITH, TIZIANO - Faltantes: Fecha de nacimiento
+- Fila 176 - DNI: 53214710 - COLMAN, MAURICIO - Faltantes: Fecha de nacimiento
+- Fila 178 - DNI: 53208606 - CEJAS, SEBASTIAN - Faltantes: Fecha de nacimiento
+- Fila 179 - DNI: 53241770 - RUPERTO, JANO - Faltantes: Fecha de nacimiento
+- Fila 180 - DNI: 53371197 - CRUZ, MATEO - Faltantes: Fecha de nacimiento
+- Fila 181 - DNI: 53854360 - BELLOMO, LUCIANO - Faltantes: Fecha de nacimiento
+- Fila 184 - DNI: 54732710 - GALEGUILLO, FELIPE - Faltantes: Fecha de nacimiento
+- Fila 191 - DNI: SIN-DNI-4 - FERNANDEZ, RAMIRO - Faltantes: DNI
+- Fila 192 - DNI: 54604991 - MOYANO, MILO - Faltantes: Fecha de nacimiento
+- Fila 194 - DNI: 54958301 - MORA, TIZIANO - Faltantes: Fecha de nacimiento
+- Fila 195 - DNI: 55072559 - MUCCI, SANTIAGO - Faltantes: Fecha de nacimiento
+- Fila 196 - DNI: 55266424 - VERON, AGUSTIN - Faltantes: Fecha de nacimiento
+- Fila 197 - DNI: 54912863 - GONZALEZ, MATEO - Faltantes: Fecha de nacimiento
+- Fila 198 - DNI: 54591049 - GONZALEZ, MILO - Faltantes: Fecha de nacimiento
+- Fila 200 - DNI: 55107940 - OCAMPO, DEHIAN - Faltantes: Fecha de nacimiento
+- Fila 201 - DNI: 55581018 - FIGUEROA, BASTIAN - Faltantes: Fecha de nacimiento
+- Fila 204 - DNI: 55878630 - GOMEZ, JOAQUIN - Faltantes: Fecha de nacimiento
+- Fila 206 - DNI: 56034312 - ALOMA, BASTIAN - Faltantes: Fecha de nacimiento
+- Fila 229 - DNI: 57904173 - ACUÑA, ELIAN - Faltantes: Fecha de nacimiento
+- Fila 345 - DNI: 53694362 - RODRIGUEZ, ENZO LIONEL - Faltantes: Fecha de nacimiento
+- Fila 360 - DNI: 54643107 - LOPEZ, ALEJO AGUSTIN - Faltantes: Fecha de nacimiento
+- Fila 570 - DNI: SIN-DNI-5 - DIAZ, MARCELO - Faltantes: DNI, Fecha de nacimiento
+- Fila 657 - DNI: 53842175 - OSPITALECHE, IAN - Faltantes: Fecha de nacimiento
+- Fila 695 - DNI: 57096613 - QUINTANA JUAREZ, FELIPE - Faltantes: Fecha de nacimiento
+- Fila 745 - DNI: 53759546 - VILLARROEL HINOJOSA, LUCAS - Faltantes: Fecha de nacimiento
+- Fila 803 - DNI: 19054878 - ELIAS, MARTIN - Faltantes: Fecha de nacimiento
+- Fila 923 - DNI: 53646272 - CORTES, VALENTINO TOMAS - Faltantes: Fecha de nacimiento
+- Fila 976 - DNI: SIN-DNI-6 - CALDERON, BRAIAN GONZALO - Faltantes: DNI, Fecha de nacimiento
+- Fila 990 - DNI: SIN-DNI-7 - Sin apellido, TIZIANO - Faltantes: DNI, Fecha de nacimiento
+- Fila 998 - DNI: 53747642 - LLATCHE, BAUTISTA - Faltantes: Fecha de nacimiento
+- Fila 1029 - DNI: 57426979 - FERRO, TIZIANO VALENTINO - Faltantes: Fecha de nacimiento
+- Fila 1050 - DNI: SIN-DNI-8 - Sin apellido, BASTIAN - Faltantes: DNI, Fecha de nacimiento
+- Fila 1051 - DNI: SIN-DNI-9 - Sin apellido, JOEL - Faltantes: DNI, Fecha de nacimiento
+- Fila 1556 - DNI: SIN-DNI-10 - BARRIENTO, LUCIANO - Faltantes: DNI
+- Fila 1622 - DNI: 58952775 - TORRES, FRANCESCO ROMAN - Faltantes: Fecha de nacimiento
+
+--- Personas ya existentes reutilizadas ---
+- Fila 56 - DNI: 57598634 - SANCHEZ, SIMON
+- Fila 72 - DNI: 28495178 - GONZALEZ, YAHIR
+- Fila 74 - DNI: 30778544 - MITRIANI, CARLOS
+- Fila 137 - DNI: 57658562 - SANCHEZ VALERIO, GIOVANNI
+- Fila 169 - DNI: 32564962 - PEREZ, ALEJANDRO OMAR
+- Fila 170 - DNI: 42575939 - Rodriguez, Hernán Ariel
+- Fila 292 - DNI: 56705498 - JUAREZ, JANO
+- Fila 629 - DNI: 57769767 - MASONI, MIRKO
+- Fila 654 - DNI: 26965441 - ALVAREZ PEÑA, LAUTARO
+- Fila 655 - DNI: 28687246 - PEREZ, MATIAS ELADIO
+- Fila 853 - DNI: 55426142 - CUBILLA, MIGUEL ANGEL
+- Fila 904 - DNI: 37034825 - DOMINGUEZ, DIEGO ENRIQUE
+- Fila 1318 - DNI: 58715568 - PARANA, SANTIAGO MAXIMILIANO
+- Fila 1547 - DNI: 58068510 - OJEDA, CATRIEL
+- Fila 1640 - DNI: 32149928 - CELLUCCI, PABLO JAVIER
+
+--- Fichajes omitidos (ya estaban fichados) ---
+- Fila 56 - DNI: 57598634 - SANCHEZ, SIMON - Función: jugador - Ya fichado en: 3 DE FEBRERO - No se fichó en: 3 DE FEBRERO
+- Fila 72 - DNI: 28495178 - GONZALEZ, YAHIR - Función: delegado - Ya fichado en: 3 DE FEBRERO - No se fichó en: 3 DE FEBRERO
+- Fila 137 - DNI: 57658562 - SANCHEZ VALERIO, GIOVANNI - Función: jugador - Ya fichado en: ARGENTINOS AV - No se fichó en: ARGENTINOS AV
+- Fila 292 - DNI: 56705498 - JUAREZ, JANO - Función: jugador - Ya fichado en: CLARIDAD - No se fichó en: CLARIDAD
+- Fila 629 - DNI: 57769767 - MASONI, MIRKO - Función: jugador - Ya fichado en: EL PORVE GERLI - No se fichó en: EL PORVE GERLI
+- Fila 853 - DNI: 55426142 - CUBILLA, MIGUEL ANGEL - Función: jugador - Ya fichado en: GRAL BELGRANO - No se fichó en: GRAL BELGRANO
+- Fila 1318 - DNI: 58715568 - PARANA, SANTIAGO MAXIMILIANO - Función: jugador - Ya fichado en: SUDAMERICA - No se fichó en: SUDAMÉRICA
+- Fila 1547 - DNI: 58068510 - OJEDA, CATRIEL - Función: jugador - Ya fichado en: VILLA ELSA - No se fichó en: VILLA ELSA

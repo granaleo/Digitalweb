@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual del sistema FADI</title>
+    <style>
+        :root { --bg: #f4f6fb; --card: #fff; --accent: #1e3a5f; --muted: #5a6570; }
+        body { font-family: system-ui, Segoe UI, sans-serif; line-height: 1.5; max-width: 52rem; margin: 0 auto; padding: 1.5rem; background: var(--bg); color: #222; }
+        h1 { color: var(--accent); font-size: 1.6rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; }
+        h2 { color: var(--accent); font-size: 1.25rem; margin-top: 2rem; }
+        h3 { font-size: 1.05rem; margin-top: 1.25rem; color: #333; }
+        nav.toc { background: var(--card); padding: 1rem 1.25rem; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin: 1rem 0 2rem; }
+        nav.toc ol { margin: 0.5rem 0 0 1.25rem; padding: 0; }
+        nav.toc a { color: var(--accent); }
+        section { background: var(--card); padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+        code, .file { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; background: #e8eef5; padding: 0.1em 0.35em; border-radius: 4px; }
+        ul { margin: 0.35rem 0 0.5rem 1.1rem; }
+        .muted { color: var(--muted); font-size: 0.92rem; }
+        .perm { font-size: 0.85rem; color: #555; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0; }
+        th, td { border: 1px solid #dde; padding: 0.4rem 0.5rem; text-align: left; }
+        th { background: #e8eef5; }
+        footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<h1>Manual del sistema FADI</h1>
+<p class="muted">Documentación orientativa del sitio público y del panel de administración. Se genera a partir de la estructura del código; actualizar si se agregan pantallas o permisos.</p>
+<p><strong>Manual ampliado para usuarios finales</strong> (qué hace cada módulo, accesos, flujo de datos sin tecnicismos): <a href="MANUAL_USUARIO_FADI_DETALLADO.html">MANUAL_USUARIO_FADI_DETALLADO.html</a></p>
+
+<nav class="toc" aria-label="Índice">
+    <strong>Índice</strong>
+    <ol>
+        <li><a href="#intro">Introducción</a></li>
+        <li><a href="#publico">Sitio público: cabecera y menú</a></li>
+        <li><a href="#index">Página de inicio (<span class="file">index.php</span>)</a></li>
+        <li><a href="#paginas">Otras páginas públicas</a></li>
+        <li><a href="#estadisticas">Estadísticas (<span class="file">estadisticas.php</span> y <span class="file">ver_estadisticas.php</span>)</a></li>
+        <li><a href="#sesion">Ingreso, datos personales y salida</a></li>
+        <li><a href="#admin">Panel de administración (<span class="file">admin.php</span>)</a></li>
+        <li><a href="#roles">Roles y permisos</a></li>
+    </ol>
+</nav>
+
+<section id="intro">
+    <h2>1. Introducción</h2>
+    <p>El sistema FADI gestiona torneos infantiles: tablas, fixture, resultados, fichaje, planillas, árbitros, boletines y material descargable. Hay un <strong>sitio público</strong> (sin login obligatorio) y un <strong>panel</strong> para administradores, usuarios con permisos y accesos delegados (delegados/representantes, árbitros).</p>
+</section>
+
+<section id="publico">
+    <h2>2. Sitio público: cabecera y menú</h2>
+    <p>El encabezado (incluido desde <span class="file">includes/header_publico.php</span> en muchas páginas) muestra:</p>
+    <ul>
+        <li><strong>Logo y nombre</strong> del sitio; en escritorio también el contador de <strong>visitas</strong>.</li>
+        <li><strong>Selector de torneo</strong> (si hay torneos activos): cambia el contexto (p. ej. en <span class="file">index.php</span> vía <code>torneo_id</code>).</li>
+        <li>Si hay sesión: <strong>nombre de usuario</strong>, enlace a <span class="file">mis_datos.php</span> y al <strong>Panel</strong>.</li>
+        <li>Si no hay sesión: botón <strong>INGRESAR</strong> hacia <span class="file">ingreso.php</span>.</li>
+    </ul>
+    <h3>Menú principal (navegación)</h3>
+    <table>
+        <thead><tr><th>Ítem</th><th>Archivo</th><th>Descripción breve</th></tr></thead>
+        <tbody>
+            <tr><td>Inicio</td><td><span class="file">index.php</span></td><td>Portada con tablas, fixture, resultados y publicidad según el torneo.</td></tr>
+            <tr><td>Tablas</td><td><span class="file">ver_tablas.php</span></td><td>Consulta de posiciones por división/categoría.</td></tr>
+            <tr><td>Fixture</td><td><span class="file">ver_fixture.php</span></td><td>Calendario de partidos.</td></tr>
+            <tr><td>Cómo llegar</td><td><span class="file">comollegar.php</span></td><td>Información de ubicación / sedes.</td></tr>
+            <tr><td>Boletines</td><td><span class="file">ver_boletines.php</span></td><td>Boletines publicados (PDF u otros).</td></tr>
+            <tr><td>Notas</td><td><span class="file">notascompleta.php</span></td><td>Notas / novedades (notaweb).</td></tr>
+            <tr><td>Descargas</td><td><span class="file">ver_descargas.php</span></td><td>Archivos para descargar (reglamentos, planillas, etc.).</td></tr>
+            <tr><td>Estadísticas</td><td><span class="file">estadisticas.php</span></td><td>Menú de tipos de estadísticas (enlace a <span class="file">ver_estadisticas.php</span> con distintos filtros).</td></tr>
+            <tr><td>Mis datos / Panel</td><td><span class="file">mis_datos.php</span>, <span class="file">admin.php</span></td><td>Solo si el usuario inició sesión.</td></tr>
+        </tbody>
+    </table>
+    <p class="muted">En pantallas chicas, el menú suele aparecer tras un botón «Menú».</p>
+</section>
+
+<section id="index">
+    <h2>3. Página de inicio (<span class="file">index.php</span>)</h2>
+    <p>La portada muestra el torneo activo o el elegido en el selector. El contenido central puede actualizarse por AJAX (<span class="file">index_ajax.php</span> + partials) al cambiar división, categoría o fechas.</p>
+    <h3>Liga (torneos con formato 18/20 equipos por división)</h3>
+    <ul>
+        <li><strong>Tabla general</strong> (primeras categorías “oficiales” agregadas por club) con navegación por división.</li>
+        <li><strong>Resultados de la fecha</strong> (sinóptico) y navegación de fecha.</li>
+        <li><strong>Fixture</strong> de la fecha mostrada.</li>
+        <li><strong>Publicidad</strong> en huecos configurados.</li>
+        <li><strong>Tabla por categoría</strong> y <strong>resultados por categoría</strong>, con selectores.</li>
+    </ul>
+    <h3>Copa</h3>
+    <p>El diseño se adapta: no se muestran los mismos bloques que en liga; puede haber llaves, cupos distintos, etc., según la configuración del torneo.</p>
+</section>
+
+<section id="paginas">
+    <h2>4. Otras páginas públicas</h2>
+    <ul>
+        <li><span class="file">ver_tablas.php</span> — Tablas de posiciones.</li>
+        <li><span class="file">ver_fixture.php</span> — Fixture público.</li>
+        <li><span class="file">comollegar.php</span> — Cómo llegar.</li>
+        <li><span class="file">ver_boletines.php</span> — Boletines.</li>
+        <li><span class="file">notascompleta.php</span> — Notas.</li>
+        <li><span class="file">ver_descargas.php</span> — Descargas (espejo de lo que el admin sube en <span class="file">descargas.php</span>).</li>
+        <li><span class="file">publicidad.php</span> — Si se usa página de detalle de avisos publicitarios.</li>
+    </ul>
+</section>
+
+<section id="estadisticas">
+    <h2>5. Estadísticas</h2>
+    <p><span class="file">estadisticas.php</span> es el <strong>hub</strong>: fichas que enlazan a <span class="file">ver_estadisticas.php</span> con parámetros GET.</p>
+    <table>
+        <thead><tr><th>Modo (parámetro)</th><th>Contenido</th></tr></thead>
+        <tbody>
+            <tr><td><code>solo_campania=1</code></td><td>Campaña por club (tabla campaña por categoría).</td></tr>
+            <tr><td><code>solo_tablas_unificadas=1</code></td><td>Tabla general, promocional y categorías globales.</td></tr>
+            <tr><td><code>solo_tablas_jornada=1</code></td><td>Tablas por jornadas — clubes (local/visitante).</td></tr>
+            <tr><td><code>solo_tablas_categoria=1</code></td><td>Tablas por jornadas — categorías.</td></tr>
+            <tr><td><code>solo_promedio_gol=1</code></td><td>Promedio de gol (vistas con AJAX según categoría).</td></tr>
+            <tr><td><code>solo_valla_menos_vencida=1</code></td><td>Valla menos vencida.</td></tr>
+            <tr><td><code>solo_invictos=1</code></td><td>Equipos invictos (filtros por división y categoría).</td></tr>
+            <tr><td>(sin parámetros)</td><td>Vista combinada «todas en una».</td></tr>
+        </tbody>
+    </table>
+    <p class="muted">En todas suele poder elegirse torneo, zona/división y, según el caso, categoría.</p>
+</section>
+
+<section id="sesion">
+    <h2>6. Ingreso, datos personales y salida</h2>
+    <ul>
+        <li><span class="file">ingreso.php</span> — Acceso al sistema (si ya hay sesión, redirige al panel).</li>
+        <li><span class="file">login.php</span> — Login de usuarios del staff (admin / permisos).</li>
+        <li><span class="file">login_delegado.php</span> — Acceso delegados/representantes (flujo DNI/PIN según configuración).</li>
+        <li><span class="file">mis_datos.php</span> — Datos del usuario conectado.</li>
+        <li><span class="file">logout.php</span> — Cerrar sesión.</li>
+    </ul>
+</section>
+
+<section id="admin">
+    <h2>7. Panel de administración (<span class="file">admin.php</span>)</h2>
+    <p>Tras autenticación, se muestran tarjetas según el <strong>rol</strong> y los <strong>permisos</strong>. La siguiente tabla lista los módulos tal como aparecen en el código y quién suele verlos.</p>
+    <table>
+        <thead><tr><th>Módulo</th><th>Archivo</th><th>Acceso típico</th></tr></thead>
+        <tbody>
+            <tr><td>Torneos</td><td><span class="file">torneos.php</span></td><td>Administrador</td></tr>
+            <tr><td>Desempates</td><td><span class="file">admin_desempate_torneo.php</span></td><td>Administrador</td></tr>
+            <tr><td>Clubes</td><td><span class="file">clubes.php</span></td><td>Admin o permiso <span class="perm">clubes</span></td></tr>
+            <tr><td>Fichaje</td><td><span class="file">fichaje.php</span></td><td>Admin o permiso <span class="perm">fichaje</span></td></tr>
+            <tr><td>Árbitros</td><td><span class="file">arbitros.php</span></td><td>Admin o permiso <span class="perm">arbitros</span></td></tr>
+            <tr><td>Asignación de árbitros</td><td><span class="file">asignacion_arbitros.php</span></td><td>Admin o permiso <span class="perm">asignacion_arbitros</span></td></tr>
+            <tr><td>Recusar árbitros</td><td><span class="file">recusas_arbitros.php</span></td><td>Admin o permiso <span class="perm">asignacion_arbitros</span></td></tr>
+            <tr><td>Planilla de juego</td><td><span class="file">planilla_juego.php</span></td><td>Admin, fichaje o árbitro (no delegado)</td></tr>
+            <tr><td>Planillas guardadas</td><td><span class="file">planillas_guardadas.php</span></td><td>Administrador</td></tr>
+            <tr><td>Cargar resultados</td><td><span class="file">resultados.php</span></td><td>Admin o permiso <span class="perm">resultados</span></td></tr>
+            <tr><td>Carga resultados full</td><td><span class="file">carga_full_planilla.php</span></td><td>Admin o permiso <span class="perm">resultados</span></td></tr>
+            <tr><td>Recalcular posiciones</td><td><span class="file">admin_recalcular_posiciones.php</span></td><td>Administrador</td></tr>
+            <tr><td>Partidos pendientes</td><td><span class="file">partidos_pendientes.php</span></td><td>Admin o permisos de resultados/listados</td></tr>
+            <tr><td>Descuentos</td><td><span class="file">descuentos.php</span></td><td>Admin o permiso <span class="perm">descuentos</span></td></tr>
+            <tr><td>Boletines</td><td><span class="file">boletines.php</span></td><td>Admin o permiso <span class="perm">boletines</span></td></tr>
+            <tr><td>Descargas</td><td><span class="file">descargas.php</span></td><td>Admin o permiso <span class="perm">descargas</span></td></tr>
+            <tr><td>Listados</td><td><span class="file">listados_admin.php</span></td><td>Admin o permisos <span class="perm">listados</span> / <span class="perm">listados_admin</span></td></tr>
+            <tr><td>Copa: asignar clubes</td><td><span class="file">copa_equipos.php</span></td><td>Administrador</td></tr>
+            <tr><td>Copa: llaves</td><td><span class="file">copa_llaves.php</span></td><td>Administrador</td></tr>
+            <tr><td>Listado de representantes</td><td><span class="file">listado_representantes.php</span></td><td>Admin o delegado</td></tr>
+            <tr><td>Publicidad y notas</td><td><span class="file">publicidad_bloques_admin.php</span></td><td>Admin o permiso <span class="perm">publicidad</span></td></tr>
+            <tr><td>Informes jornadas (ver)</td><td><span class="file">informes_jornadas_admin.php</span></td><td>Admin o permisos de informes</td></tr>
+            <tr><td>Carga informes jornadas</td><td><span class="file">informes_delegados.php</span></td><td>Admin o delegado</td></tr>
+            <tr><td>Informes de árbitros</td><td><span class="file">informes_arbitros.php</span></td><td>Admin o permiso <span class="perm">informes</span></td></tr>
+            <tr><td>Plantillas de fixture</td><td><span class="file">plantillas_fixture.php</span></td><td>Administrador</td></tr>
+            <tr><td>Exportar / importar torneo</td><td><span class="file">torneo_export.php</span>, <span class="file">torneo_import.php</span></td><td>Administrador</td></tr>
+            <tr><td>Cargar fixture</td><td><span class="file">cargar_fixture.php</span></td><td>Administrador</td></tr>
+            <tr><td>Fixture (gestión)</td><td><span class="file">fixture.php</span></td><td>Administrador</td></tr>
+            <tr><td>Verificar esquema BD</td><td><span class="file">verificar_esquema.php</span></td><td>Administrador</td></tr>
+            <tr><td>Visitas</td><td><span class="file">visitas_admin.php</span></td><td>Administrador</td></tr>
+            <tr><td>Usuarios</td><td><span class="file">usuarios_admin.php</span></td><td>Quien pueda gestionar usuarios (<span class="file">puedeGestionarUsuarios()</span>)</td></tr>
+            <tr><td>Personas</td><td><span class="file">personas_admin.php</span></td><td>Administrador</td></tr>
+            <tr><td>Auditoría</td><td><span class="file">audit_log.php</span></td><td>Administrador</td></tr>
+            <tr><td>Accesos delegados / árbitros</td><td><span class="file">accesos_delegados.php</span></td><td>Admin o permiso <span class="perm">accesos_delegados</span></td></tr>
+            <tr><td>Backup / restore</td><td><span class="file">backup_restore.php</span></td><td>Admin o permiso <span class="perm">backup_restore</span></td></tr>
+            <tr><td>Ver carnets / Escanear jugador</td><td><span class="file">ver_carnets.php</span>, <span class="file">scan_jugador.php</span></td><td>Admin, delegado o permiso planillas (no árbitro en algunas vistas)</td></tr>
+            <tr><td>Ver sitio público</td><td><span class="file">index.php</span> (nueva pestaña)</td><td>Todos en el panel</td></tr>
+        </tbody>
+    </table>
+    <p class="muted">Los delegados y delegados/representantes ven un subconjunto (p. ej. informes propios, listado de representantes, carnets según permiso). Los árbitros acceden principalmente a <strong>Planilla de juego</strong> de los partidos asignados (DNI + PIN).</p>
+</section>
+
+<section id="roles">
+    <h2>8. Roles y permisos</h2>
+    <ul>
+        <li><strong>Administrador</strong> — Acceso completo a los módulos marcados como solo admin y gestión de torneo predeterminado, esquema, auditoría, etc.</li>
+        <li><strong>Usuario con permisos</strong> — Funciones acotadas según columnas/permisos en la base (clubes, fichaje, resultados, boletines, etc.).</li>
+        <li><strong>Delegado / representante</strong> — Panel reducido: informes de jornada, representantes, a veces carnets y escaneo.</li>
+        <li><strong>Árbitro</strong> — Planillas de partidos designados; mensaje de ayuda en el panel sobre DNI + PIN.</li>
+    </ul>
+    <p>Si un usuario intenta abrir una URL sin permiso, suele redirigirse a <span class="file">admin.php?error=sin_permisos</span> (mensaje en el panel).</p>
+</section>
+
+<footer>
+    <p>Manual FADI — referencia rápida. Para detalle funcional de cada pantalla, revisar el PHP correspondiente y comentarios en el código.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ligas Deportivas - Descripción para Clientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2d5a87;
+            --accent: #0d6efd;
+            --text: #2c3e50;
+            --text-muted: #5a6c7d;
+            --border: #e2e8f0;
+            --bg-light: #f8fafc;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            background: #fff;
+            font-size: 15px;
+        }
+        .no-print { margin-bottom: 2rem; }
+        @media print {
+            .no-print { display: none !important; }
+            body { padding: 0; }
+            .section { break-inside: avoid; }
+        }
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-pdf:hover { background: var(--primary-light); }
+        .hero {
+            text-align: center;
+            padding: 2.5rem 0 3rem;
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: 2.5rem;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        h2 {
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-weight: 700;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid var(--border);
+        }
+        h3 {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin: 1.5rem 0 0.75rem;
+            font-weight: 600;
+        }
+        h4 {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin: 1.25rem 0 0.5rem;
+            font-weight: 600;
+        }
+        p { margin: 0.5rem 0 1rem; }
+        ul {
+            margin: 0.5rem 0 1rem;
+            padding-left: 1.5rem;
+        }
+        li { margin-bottom: 0.4rem; }
+        strong { color: var(--text); }
+        .section {
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: var(--bg-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        tr:hover { background: var(--bg-light); }
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-pdf" onclick="window.print()">📄 Guardar como PDF</button>
+        <span style="margin-left: 1rem; color: #666; font-size: 0.9rem;">Hacé clic e elegí "Guardar como PDF" en la ventana de impresión.</span>
+    </div>
+
+    <div class="hero">
+        <h1>Sistema de Ligas Deportivas</h1>
+        <p class="subtitle">Federación Argentina de Deportes Infantiles — FADI</p>
+    </div>
+
+    <section class="section">
+        <h2>1. Resumen general</h2>
+        <p>El <strong>Sistema FADI</strong> es una plataforma web integral para la gestión de ligas de fútbol infantil. Permite administrar torneos, clubes, fichajes, resultados, tablas de posiciones, fixtures y accesos, con un panel público para consulta y un panel de administración con control de usuarios y permisos.</p>
+    </section>
+
+    <section class="section">
+        <h2>2. Sitio público</h2>
+        <h3>2.1 Página principal</h3>
+        <ul>
+            <li><strong>Tabla general de posiciones:</strong> Muestra la sumatoria de puntos de las primeras categorías (general) por división.</li>
+            <li><strong>Tabla promocional:</strong> Posiciones de las últimas dos categorías.</li>
+            <li><strong>Resultados de la última fecha:</strong> Partidos jugados con resultados por categoría.</li>
+            <li><strong>Próximas fechas / Fixture:</strong> Partidos a jugar con fecha y local/visitante.</li>
+            <li><strong>Bloque por categoría:</strong> Tabla de posiciones para una categoría seleccionada.</li>
+            <li><strong>Selector de división:</strong> Cambiar entre divisiones/zona.</li>
+            <li><strong>Cuadros de publicidad:</strong> Espacios configurables para banners o información institucional.</li>
+        </ul>
+        <h3>2.2 Tablas</h3>
+        <ul>
+            <li>Tablas de posiciones por división y categoría.</li>
+            <li>Tabla general (suma de varias categorías).</li>
+            <li>Tabla promocional (últimas categorías).</li>
+            <li>Descuentos de puntos aplicados según configuración.</li>
+        </ul>
+        <h3>2.3 Fixture</h3>
+        <ul>
+            <li>Fixture completo por división.</li>
+            <li>Fechas con equipos local/visitante.</li>
+            <li>Información de sede de juego (dirección) si está cargada en el club.</li>
+        </ul>
+        <h3>2.4 Delegados</h3>
+        <ul>
+            <li>Acceso exclusivo para delegados y representantes habilitados.</li>
+            <li>Ingreso con <strong>DNI</strong> + <strong>fecha de nacimiento</strong> (y PIN opcional).</li>
+            <li>Tras el login, redirección directa a la carga de resultados de su club.</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>3. Panel de administración</h2>
+        <h3>3.1 Torneos</h3>
+        <ul>
+            <li>Crear, editar y activar torneos.</li>
+            <li>Definir divisiones (zonas) y asignar clubes.</li>
+            <li>Crear equipos por club y por categoría.</li>
+            <li>Copiar torneo desde uno existente.</li>
+            <li>Tipos de fixture para 20 equipos: Apertura, Clausura o Completo.</li>
+            <li>Generación automática del fixture al crear torneo (según plantillas).</li>
+        </ul>
+        <h3>3.2 Clubes</h3>
+        <ul>
+            <li>Alta, edición y baja de clubes.</li>
+            <li>Datos: nombre, dirección, sede de juego, teléfonos, email, redes sociales, año de fundación, contacto principal.</li>
+            <li>Subida de escudo.</li>
+            <li>Estado activo/inactivo.</li>
+        </ul>
+        <h3>3.3 Fichaje</h3>
+        <ul>
+            <li><strong>Fichaje DNI x club:</strong> Escanear el código de barras PDF417 del DNI con la cámara. Los datos se cargan automáticamente. Si faltan datos, se puede completar en el mismo formulario y fichar.</li>
+            <li><strong>Fichaje por club:</strong> Selección de club, categoría y función; búsqueda por DNI o alta manual de persona.</li>
+            <li><strong>Fichaje individual:</strong> Buscar persona por DNI y fichar en un club con función (jugador, delegado, representante, etc.).</li>
+            <li><strong>Alta de persona:</strong> Crear/editar personas con datos completos (foto 4×4, email, teléfono, etc.).</li>
+            <li><strong>Fichajes duplicados:</strong> Detección y gestión de jugadores fichados en más de un club.</li>
+            <li>Determinación automática de función (jugador/delegado) según fecha de nacimiento y categorías.</li>
+        </ul>
+        <h3>3.4 Ver carnets</h3>
+        <p>Consulta y visualización de carnets en línea (módulo en desarrollo).</p>
+        <h3>3.5 Cargar resultados</h3>
+        <ul>
+            <li>Carga de resultados por fecha, división y enfrentamiento.</li>
+            <li>Múltiples categorías por partido (todas en un solo formulario).</li>
+            <li>Actualización automática de tablas de posiciones.</li>
+            <li><strong>Delegados:</strong> Solo pueden cargar resultados de la fecha del día y solo de partidos donde participa su club.</li>
+        </ul>
+        <h3>3.6 Carga resultados full</h3>
+        <p>Carga masiva de la planilla de juego (módulo en desarrollo).</p>
+        <h3>3.7 Tablas de posiciones</h3>
+        <ul>
+            <li>Ver tablas por división y categoría.</li>
+            <li>Aplicación de descuentos de puntos.</li>
+            <li>Tabla general y promocional.</li>
+        </ul>
+        <h3>3.8 Manejo de descuentos</h3>
+        <ul>
+            <li>Descuentos de puntos por equipo.</li>
+            <li>Tipos: <strong>oficiales</strong> (general), <strong>promocional</strong> (últimas categorías), <strong>por categoría</strong>.</li>
+            <li>Asignación a fecha y categoría específica.</li>
+            <li>Edición y eliminación.</li>
+        </ul>
+        <h3>3.9–3.12 Boletines e informes</h3>
+        <p>Boletines informativos, boletines tribunal, informes de jornadas (delegados), informes de árbitros. Algunos módulos en desarrollo.</p>
+        <h3>3.13 Plantillas de fixture</h3>
+        <ul>
+            <li>Plantillas predefinidas para 18 y 20 equipos.</li>
+            <li>Define los enfrentamientos por fecha (local vs visitante).</li>
+            <li>Permite cargar/editar plantillas para generar fixtures automáticamente.</li>
+        </ul>
+        <h3>3.14 Cargar fixture</h3>
+        <ul>
+            <li>Carga del fixture completo por división usando las plantillas.</li>
+            <li>Opción de cargar todas las divisiones o una sola.</li>
+            <li>Opción de recargar (sobrescribir) fixture existente.</li>
+            <li>Genera partidos por fecha, categoría y equipos.</li>
+        </ul>
+        <h3>3.15 Estadísticas</h3>
+        <p>Consulta de estadísticas (módulo en desarrollo).</p>
+        <h3>3.16 Manejo de usuarios</h3>
+        <ul>
+            <li>Alta, baja y edición de usuarios del sistema.</li>
+            <li>Niveles: <strong>admin</strong>, <strong>manager</strong>, <strong>editor</strong>.</li>
+            <li>Permisos por módulo (torneos, clubes, fichaje, resultados, tablas, descuentos, boletines, informes, fixture, estadísticas, backup, accesos de delegados, auditoría).</li>
+        </ul>
+        <h3>3.17 Registro de auditoría</h3>
+        <p>Registro de acciones: quién realizó cada operación y cuándo. Módulos auditados: fichaje, usuarios, accesos de delegados, fixture, descuentos, torneos, resultados, clubes, login.</p>
+        <h3>3.18 Accesos de delegados</h3>
+        <ul>
+            <li>Habilitar o deshabilitar el acceso al sistema para delegados/representantes fichados.</li>
+            <li>Asignar o quitar PIN opcional (además de DNI + fecha de nacimiento).</li>
+            <li>Listado de delegados/representantes con estado de acceso.</li>
+            <li>Filtros por club y función (delegado/representante).</li>
+        </ul>
+        <h3>3.19 Backup / Restore</h3>
+        <ul>
+            <li><strong>Backup total:</strong> Exporta todas las tablas del sistema.</li>
+            <li><strong>Backup por fecha:</strong> Exporta partidos de un rango de fechas.</li>
+            <li><strong>Restore total:</strong> Restaura desde un archivo de backup total.</li>
+            <li><strong>Restore por fecha:</strong> Restaura partidos en un rango de fechas y recalcula posiciones.</li>
+            <li>Descarga de archivos .sql para respaldo local.</li>
+        </ul>
+        <h3>3.20–3.22 Planillas</h3>
+        <p>Planillas de juego, resultados y fichaje para impresión (módulos en desarrollo).</p>
+    </section>
+
+    <section class="section">
+        <h2>4. Usuarios y permisos</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nivel</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Admin</strong></td>
+                    <td>Acceso total; puede gestionar usuarios, permisos y todas las funciones.</td>
+                </tr>
+                <tr>
+                    <td><strong>Manager</strong></td>
+                    <td>Gestión completa de torneos, clubes, fichaje, fixture, descuentos.</td>
+                </tr>
+                <tr>
+                    <td><strong>Editor</strong></td>
+                    <td>Acceso según permisos asignados por módulo.</td>
+                </tr>
+                <tr>
+                    <td><strong>Delegado</strong></td>
+                    <td>Acceso limitado: carga de resultados de su club (solo fecha del día), informes de jornadas.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section">
+        <h2>5. Roles especiales</h2>
+        <h3>Delegados y representantes</h3>
+        <ul>
+            <li>Fichados como delegado o representante de un club.</li>
+            <li>Necesitan acceso habilitado en «Accesos de delegados».</li>
+            <li>Ingresan con DNI + fecha de nacimiento (y PIN si se configuró).</li>
+            <li>Pueden cargar resultados solo de partidos donde participa su club y solo de la fecha del día.</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>6. Características técnicas</h2>
+        <ul>
+            <li>Desarrollo en <strong>PHP</strong> con base de datos <strong>MySQL</strong>.</li>
+            <li>Interfaz responsiva (Bootstrap 5).</li>
+            <li>Escaneo de DNI mediante código PDF417 (lector con cámara).</li>
+            <li>Foto 4×4 para carnets (captura o subida).</li>
+            <li>Sistema de auditoría para trazabilidad de operaciones.</li>
+            <li>Sistema de permisos flexible por usuario y módulo.</li>
+            <li>Backup y restauración de datos.</li>
+            <li>Zona horaria Argentina.</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>7. Módulos en desarrollo</h2>
+        <p>Ver carnets online · Carga full planilla de juego · Planillas de juego, resultados y fichaje (impresión) · Boletines informativos y tribunal · Carga de informes de jornadas y árbitros · Estadísticas</p>
+    </section>
+
+    <div class="footer">
+        Documento actualizado a febrero de 2025. Para más información o soporte, contactar al administrador del sistema.
+    </div>
+
+</body>
+</html>
